@@ -4,15 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="makeapp 自己搭的个人网站。放做过的小工具，也记听歌、拍照和平时感兴趣的事。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="makeapp 的个人网站">
+  <meta property="og:description" content="喜欢创作，也喜欢技术。这里放着我做的小工具、想法，以及平时拍照、听歌和玩游戏的日常。">
+  <meta property="og:url" content="https://www.makeapp.top/">
+  <link rel="canonical" href="https://www.makeapp.top/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <title>makeapp 的个人网站</title>
-  <link rel="stylesheet" href="./site.css?v=7.2">
+  <script>try{if(localStorage.getItem('makeapp-site-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <link rel="stylesheet" href="./site.css?v=8.4">
   <script src="./nav.js" defer></script>
   <script src="./effects.js" defer></script>
 </head>
 <body>
   <main class="site">
 
-    <!-- ① Hero：你是谁 / 你能干嘛 / 怎么找你 -->
+    <!-- ① Hero：你是谁 / 你做什么 / 怎么找你 -->
     <section id="hero" class="hero">
       <div class="hero-grid" aria-hidden="true"></div>
       <p class="kicker">makeapp.top</p>
@@ -23,7 +31,10 @@
       <div class="contact-row">
         <a class="contact-btn contact-btn--dark" href="#projects">我做的东西 →</a>
         <a class="contact-btn contact-btn--light" href="mailto:makeapzl@gmail.com">给我写邮件</a>
-        <a class="contact-btn contact-btn--light" href="https://github.com/makeaplo" target="_blank" rel="noreferrer">🔗 GitHub</a>
+        <a class="contact-btn contact-btn--light" href="https://github.com/makeaplo" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          GitHub
+        </a>
       </div>
       <p class="small" style="margin-top:14px;"><a href="#life" class="cl-link">看看日常 →</a></p>
     </section>
@@ -36,16 +47,16 @@
       <div class="stat"><b>6个</b><span>放在这个站上的项目</span></div>
     </section>
 
-    <!-- ③ 工作经历：从内容到工具 -->
+    <!-- ③ 经历：从内容到工具 -->
     <section id="work">
       <h2>人生经历 <span class="cl-badge">PATH</span></h2>
       <p class="meta">一开始自己剪视频，后来给剪片、修图的人做软件。</p>
       <div class="cl-wrap">
         <div class="cl-now">
-          <span class="cl-dot"></span>
+          <span class="cl-dot" aria-hidden="true"></span>
           <div>
             <span class="no">现在</span>
-            <p class="cl-now-text">最近在继续做 FocusCull，一个用来对比图片、写批注和整理报告的桌面工具。</p>
+            <p class="cl-now-text">最近在继续打磨 <a class="cl-link" href="./focuscull/">FocusCull</a>，一个把多版照片摆在一起对比、留批注和导出离线报告的本地桌面工具。</p>
           </div>
         </div>
 
@@ -54,8 +65,8 @@
             <div class="cl-head"><span class="cl-ver">v4.5</span><span class="cl-date">现在</span><span class="cl-tag cl-tag--accent">工具</span></div>
             <div class="cl-title">做 FocusCull</div>
             <ul class="cl-notes">
-              <li>把同一张图的几个版本摆在一起，放大、移动时一起跟着动，方便看清差别。</li>
-              <li>看完可以打分、标出问题，再把选的图和批注导出成报告。</li>
+              <li>把同一张图的几个版本摆在一起，放大、移动时同步跟动，1.5 版也支持直接放大看相机 RAW 原片。</li>
+              <li>看完可以标星、打分、在图上点位置留批注，再把选中的图和意见打包成离线 HTML 报告。</li>
             </ul>
           </div>
 
@@ -94,57 +105,57 @@
               <li>后来也学着做网页，给自己搭了个站，就是你现在看的这个。</li>
             </ul>
           </div>
-
         </div>
       </div>
     </section>
 
-
-
     <!-- ④ 个人项目 -->
     <section id="projects">
-      <h2>把真实的工作摩擦，做成工具</h2>
-      <p class="meta">独立项目是我验证产品判断的地方：从问题定义、交互和 spec，到实现、发布和反馈，都由我推进。</p>
+      <h2>把顺手想解决的问题，做成工具</h2>
+      <p class="meta">平时做影像和折腾设备时遇到的重复麻烦，我会自己动手写成小软件。从理清步骤、画界面到写完发布，都是慢慢打磨出来的。</p>
       <div class="bento">
         <a class="card card--wide" href="./focuscull/">
-          <span class="no">FEATURED</span>
+          <span class="no">FEATURED · DESKTOP</span>
           <span class="t">FocusCull</span>
-          <p class="d">同一张图修了几版，可以摆在一起看。哪里要改就在图上留句话，看完把选的图和批注一起导出。</p>
-          <div class="card-media"><img src="./focuscull/focuscull-preview.png" alt="FocusCull 旧版界面示意图" loading="lazy"></div>
-          <span class="aud">v1.5 · 配图为旧版界面示意</span>
+          <p class="d">最初为了验收 AI 影像效果做的桌面工具：用同一批图把 v1、v2、v3 甚至竞品摆在一起同步放大对比，找出最好的版本、看清整体是提升还是下降，在图上点位置标问题，看完导出离线网页报告。平时修图挑片也顺手。</p>
+          <div class="card-media"><img src="./focuscull/focuscull-grid.jpg" alt="FocusCull v1.5 并列对比与图上批注界面截图" loading="lazy"></div>
+          <span class="aud">v1.5 · macOS &amp; Windows · 纯本地运行</span>
           <span class="go">查看详情 →</span>
         </a>
 
         <a class="card card--half" href="https://github.com/makeaplo/photo_toolbox" target="_blank" rel="noreferrer">
           <span class="no">TOOL</span>
           <span class="t">PhotoToolbox</span>
-          <p class="d">摄影交付流程批处理工具：批量提取 EXIF、按参数筛选归类、RAW/JPG 错漏比对，把影楼交付前重复易错的检查变成一键流程。</p>
+          <p class="d">摄影交付前的批处理小工具：批量读取 EXIF、按参数筛选归类、核对 RAW/JPG 是否缺漏，把重复又容易出错的检查变成一键操作。</p>
           <span class="go">GitHub →</span>
         </a>
 
         <a class="card card--half" href="https://github.com/makeaplo/PerfMonitor" target="_blank" rel="noreferrer">
           <span class="no">TOOL</span>
           <span class="t">PerfMonitor</span>
-          <p class="d">macOS 性能监控工具，CPU / 内存 / 进程实时查看。</p>
+          <p class="d">macOS 性能监控工具，实时查看 CPU、内存和进程占用情况。</p>
           <span class="go">GitHub →</span>
         </a>
 
         <a class="card card--third" href="https://github.com/makeaplo/nas_photo_uploader" target="_blank" rel="noreferrer">
           <span class="no">TOOL</span>
           <span class="t">nas_photo_uploader</span>
-          <p class="d">NAS 照片自动上传，Flutter 实现。</p>
+          <p class="d">NAS 照片自动上传工具，基于 Flutter 实现。</p>
+          <span class="go">GitHub →</span>
         </a>
 
         <a class="card card--third" href="https://github.com/makeaplo/wechat_MD" target="_blank" rel="noreferrer">
           <span class="no">OPEN SOURCE</span>
           <span class="t">wechat_MD</span>
-          <p class="d">公众号发文 Markdown 归档整理。</p>
+          <p class="d">公众号发文 Markdown 归档整理工具。</p>
+          <span class="go">GitHub →</span>
         </a>
 
         <a class="card card--third" href="https://github.com/makeaplo/markdown-css-themes" target="_blank" rel="noreferrer">
           <span class="no">OPEN SOURCE</span>
           <span class="t">markdown-css-themes</span>
-          <p class="d">Markdown 渲染 CSS 主题集，写作与发布两用。</p>
+          <p class="d">一套 Markdown 渲染 CSS 主题，写作与发布两用。</p>
+          <span class="go">GitHub →</span>
         </a>
       </div>
     </section>
@@ -152,36 +163,36 @@
     <!-- ⑤ 生活 -->
     <section id="life">
       <h2>工作之外</h2>
-      <p class="meta">认识我，从工作之外开始：猫、相机、歌单和下一趟旅行。</p>
+      <p class="meta">认识我，从工作之外开始：猫、相机、歌单和下一趟自驾。</p>
       <div class="bento">
         <div class="card card--half">
-          <span class="no">📷 PHOTO</span>
+          <span class="no">PHOTO</span>
           <span class="t">摄影</span>
           <p class="d">索尼 A7M4 随身，24-105mm 挂机、50-400mm 望远。拍猫、拍旅途，也拍产品。</p>
         </div>
         <div class="card card--half">
-          <span class="no">🐱 CAT</span>
+          <span class="no">CAT</span>
           <span class="t">养猫</span>
           <p class="d">金渐层「嘟嘟」，一岁。怕生，但对家人很亲。</p>
         </div>
         <div class="card card--half">
-          <span class="no">🎵 MUSIC</span>
+          <span class="no">MUSIC</span>
           <span class="t">音乐品味</span>
           <p class="d">自建 696 首无损曲库：Taylor Swift 210 首 × 周杰伦 157 首双修。不只听，还写过一套音乐情绪指南——把“惊喜”拆成预期 × 偏离 × 回收。</p>
         </div>
         <div class="card card--half">
-          <span class="no">🎮 GAME</span>
+          <span class="no">GAME</span>
           <span class="t">游戏</span>
           <p class="d">Steam + PS5 + Xbox + Switch 四平台玩家。Steam 101 款，通关率 35%——玩得慢，但通关的都是真喜欢；PS5 上 Just Dance 是全家一起玩的，近期在玩黑神话与欧卡2。</p>
           <span class="go"><a href="https://space.bilibili.com/164620" target="_blank" rel="noreferrer">B站 →</a> · <a href="https://www.douyu.com/3869" target="_blank" rel="noreferrer">斗鱼 →</a> · <a href="https://steamcommunity.com/profiles/76561198073465820/" target="_blank" rel="noreferrer">Steam →</a> · <a href="https://web.xiaoheihe.cn/account/game_asset_statistic/home?user_id=15076061" target="_blank" rel="noreferrer">小黑盒 →</a></span>
         </div>
         <div class="card card--half">
-          <span class="no">✈️ TRAVEL</span>
+          <span class="no">TRAVEL</span>
           <span class="t">旅行</span>
-          <p class="d">成都出发短途自驾，150 个目的地决策库，国庆青海→张掖已排上。原则：松弛，不打卡。</p>
+          <p class="d">成都出发短途自驾，自己攒了个 150 个目的地的备选库，偏爱往川西和西北走。原则：松弛，不打卡。</p>
         </div>
         <div class="card card--half">
-          <span class="no">🎬 MOVIE</span>
+          <span class="no">MOVIE</span>
           <span class="t">电影</span>
           <p class="d">173 部收藏，诺兰、维伦纽瓦、新海诚轮着看。收片原则：画质是底线，故事密度和导演风格才是留下来的理由。</p>
         </div>
@@ -190,10 +201,10 @@
 
     <!-- ⑥ 关于 -->
     <section id="about">
-      <h2>我的工作方式</h2>
-      <p>我习惯先问三个问题：用户要完成什么场景？什么结果算足够好？实现和营收成本是否值得？在 C 端产品里，我把专业能力变成用户能理解的操作；在团队工具里，我把主观效果变成可沟通、可验收的标准。</p>
-      <p>我的背景横跨内容制作、产品设计和一线实现：从剪辑、调色到定义产品和写 spec，我始终在做同一件事——把复杂的东西变成别人用得上的东西。独立项目里，我也用 AI 辅助编程把想法做成可以被使用的东西。</p>
-      <p>如果你在做影像工具，或者正被某个“效果说不清、验收靠感觉”的问题卡住，欢迎聊聊：<a href="mailto:makeapzl@gmail.com" class="cl-link">makeapzl@gmail.com</a></p>
+      <h2>我怎么做事</h2>
+      <p>动手之前，我习惯先想清三件事：具体要解决什么麻烦？做到什么程度算真的好用？花出去的时间值不值得？面对普通使用者，我尽量把复杂步骤藏在顺手的操作后面；面对需要核对细节的场景，我想办法把“凭感觉”变成看得见、说得清的记录。</p>
+      <p>这些年从自己剪片、调色，到后来设计软件、用 AI 辅助写代码，手上的工具一直在换，但做的事情其实没怎么变——把麻烦的事理顺，做成别人也用得上的东西。</p>
+      <p>如果你也在折腾影像工具，或者对这里面的哪个项目感兴趣，欢迎写信聊聊：<a href="mailto:makeapzl@gmail.com" class="cl-link">makeapzl@gmail.com</a></p>
     </section>
 
     <!-- ⑦ 页脚 -->

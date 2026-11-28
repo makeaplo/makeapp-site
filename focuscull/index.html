@@ -3,69 +3,314 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FocusCull 可以把同一张照片的几个版本放在一起看，在图上留批注，再把图片和批注一起导出。">
-  <title>FocusCull · 把几版照片放在一起看</title>
-  <link rel="stylesheet" href="../site.css">
+  <meta name="description" content="FocusCull 是一款纯本地运行的多版本图片对比工具：用同一批图把多个版本和竞品摆在一起同步放大，标出问题、导出离线网页报告。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="FocusCull · 把几版图片放在一起看清楚">
+  <meta property="og:description" content="纯本地运行的多版本图片对比与效果评估工具：同一批图对比多个版本与竞品，同步放大、选最佳、图上标问题、导出离线网页报告。">
+  <meta property="og:url" content="https://www.makeapp.top/focuscull/">
+  <meta property="og:image" content="https://www.makeapp.top/focuscull/focuscull-grid.jpg">
+  <link rel="canonical" href="https://www.makeapp.top/focuscull/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>FocusCull · 把几版图片放在一起看清楚</title>
+  <script>try{if(localStorage.getItem('makeapp-site-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <link rel="stylesheet" href="../site.css?v=8.4">
   <script src="../nav.js" defer></script>
+  <script src="../effects.js" defer></script>
 </head>
 <body>
-  <main class="site">
+  <main class="page-bands">
 
-    <section id="hero">
-      <p class="kicker">我做的小工具</p>
-      <h1>FocusCull</h1>
-      <p class="meta">照片对比工具 · v1.5</p>
-      <p class="intro">同一张照片修了三版，哪版肤色更自然？把几版图摆在一起，就好比较了。哪里想再改，直接在图上点一下，留句话。看完还能把选的图和批注一起导出。</p>
+    <!-- 第一幕：纯黑画布 · 极简 Hero + 宽高自适应真机舞台 -->
+    <div class="band band--hero">
+      <section id="hero" class="hero hero--sub band-inner">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <p class="kicker">桌面工具 · v1.5 · macOS / Windows</p>
+        <h1 data-tilt><span class="accent">FocusCull</span></h1>
+        <p class="intro">同一批图多版同屏对比，同步放大、图上留批注、直接出报告。</p>
 
-      <div class="contact-row">
-        <a class="contact-btn contact-btn--dark" href="#features">看看怎么用</a>
-        <a class="contact-btn contact-btn--light" href="#story">为什么做它</a>
-      </div>
-    </section>
+        <div class="contact-row">
+          <a class="contact-btn contact-btn--dark" href="./demo-report/" target="_blank" rel="noreferrer">体验演示报告 ↗</a>
+          <a class="contact-btn contact-btn--light" href="#why">为什么做它 ↓</a>
+        </div>
+      </section>
 
-    <section id="features">
-      <h2>看图时能做什么</h2>
-      <img src="../focuscull/focuscull-preview.png" alt="FocusCull 旧版界面示意图" class="shot">
-      <p class="small" style="margin-bottom:30px;">FocusCull 旧版界面示意图</p>
-      <div class="rowitem">
-        <h3>一起放大看同一个地方</h3>
-        <p>几版图可以并排摆着，也可以切到单张看。放大或拖动一张，其他几版会跟着动。</p>
-      </div>
-      <div class="rowitem">
-        <h3>记下哪版更喜欢</h3>
-        <p>可以加星、打分，最后把最满意的那版标为 Best。</p>
-      </div>
-      <div class="rowitem">
-        <h3>直接在图上留句话</h3>
-        <p>在要说的位置点一下，写条批注。别人看时能知道你指的是哪儿。</p>
-      </div>
-      <div class="rowitem">
-        <h3>只看关心的那一块</h3>
-        <p>用蒙版只对比想看的区域，比如脸上的肤色或头发边缘的细节。</p>
-      </div>
-      <div class="rowitem">
-        <h3>看完导出一份报告</h3>
-        <p>把选中的图、评分和批注打包成一份 HTML 报告。发给别人，离线用浏览器也能看。</p>
-      </div>
-    </section>
+      <section id="showcase" class="stage band-inner band-inner--stage" aria-label="FocusCull 界面展示">
+        <div class="shot-tabs-wrap">
+          <div class="shot-tabs" role="tablist" aria-label="切换软件界面截图">
+            <button type="button" class="shot-tab on" role="tab" aria-selected="true"
+              data-src="./focuscull-grid.jpg"
+              data-alt="FocusCull v1.5 并列对比界面：四版川西雪山同屏显示，一版标为最佳，另一版在天空处留有图上批注"
+              data-cap="并列对比与批注：同一张图的几个版本摆在同一屏，打星设最佳，哪里有问题直接在画面上点一下写清楚。">并列对比与批注</button>
+            <button type="button" class="shot-tab" role="tab" aria-selected="false"
+              data-src="./focuscull-zoom.jpg"
+              data-alt="FocusCull v1.5 100% 同步放大界面：四个版本同步对准猫咪眼睛与毛发细节"
+              data-cap="同步放大看细节：放大或拖动其中一张，其余版本跟着同步移动，查肤质、去瑕疵痕迹、发丝和边缘不用来回切窗口。">同步放大看细节</button>
+            <button type="button" class="shot-tab" role="tab" aria-selected="false"
+              data-src="./focuscull-single.jpg"
+              data-alt="FocusCull v1.5 单图模式界面：大图展示当前版本，底部缩略图快速切换同组四个版本"
+              data-cap="单图专心看：一键切到整张大图观感，点底部缩略图或按左右方向键在同组版本间来回切。">单图切版本</button>
+            <button type="button" class="shot-tab" role="tab" aria-selected="false"
+              data-src="./focuscull-report.jpg"
+              data-alt="FocusCull v1.5 导出的离线网页报告界面：上方展示问题汇总卡片，下方为四版本对比矩阵、最佳标记、星标与图上锚点"
+              data-cap="离线网页报告：汇总最佳比例、问题清单和图上锚点，发给别人不用装软件、浏览器双击就能看大图。">导出的网页报告</button>
+          </div>
+        </div>
 
-    <section id="story">
-      <h2>为什么做它</h2>
-      <p>过几天再问“上次为什么选这版”，就得在聊天记录里找当时的图和理由。有时找到了那句话，还得猜说的是哪一处。</p>
-      <p>我想留一份能翻回去看的记录，里面有选过的图、标过的位置和当时写下的理由。</p>
-      <p class="quote">“脸侧这块还要再淡一点。”这句话和它指的位置，可以一起留着。</p>
-      <h2>我是怎么做的</h2>
-      <p>我先理了一遍自己平时看图的步骤，再画界面，用 AI 帮我把它写成能跑的桌面软件。哪里用着别扭，就回去再改一轮。</p>
-      <h2>想试试的话</h2>
-      <p>下载方式和价格还在考虑，也在想能不能做成一次买断。</p>
-      <p class="small">代码目前放在私有仓库。想先试用，可以<a class="cl-link" href="../#hero">到首页给我写邮件</a>。</p>
-    </section>
+        <div class="shot-wrap">
+          <img id="fc-shot-img" src="./focuscull-grid.jpg" alt="FocusCull v1.5 并列对比界面：四版川西雪山同屏显示，一版标为最佳，另一版在天空处留有图上批注" class="shot">
+        </div>
+        <p id="fc-shot-cap" class="shot-caption">并列对比与批注：同一张图的几个版本摆在同一屏，打星设最佳，哪里有问题直接在画面上点一下写清楚。</p>
+        <p class="shot-note">FocusCull v1.5 实机截图（测试样片演示）· <a class="cl-link" href="./demo-report/" target="_blank" rel="noreferrer">直接打开这份演示报告亲自翻看 ↗</a></p>
+      </section>
+    </div>
 
-    <footer class="site-footer">
-      <p class="small">© <span id="year">2026</span> makeapp · <a href="../">← 返回首页</a> · <a href="https://github.com/makeaplo" target="_blank" rel="noreferrer">GitHub</a></p>
-    </footer>
+    <!-- 第二幕：为什么需要它（精炼大字 + 可交互版本对比示意 + 3 张追光场景卡） -->
+    <div class="band band--alt band--screen">
+      <section id="why" class="manifesto band-inner">
+        <p class="kicker">为什么需要它</p>
+        <h2 class="manifesto-title" style="display:block;margin-top:0;">AI 效果总有随机性，<span class="accent">只看两三张分不出好坏</span></h2>
+        <p class="manifesto-sub">用同一批图把多个版本和竞品摆在一起同步放大，哪个更稳、差在哪里，看完整批自然就有答案。</p>
+
+        <!-- 可交互对比示意条（悬停各版本小卡看状态变化） -->
+        <div class="compare-visual" aria-label="同批多版本对比示意">
+          <div class="cv-node">
+            <span class="cv-node-label">输入</span>
+            <span class="cv-node-title">同一批测试图</span>
+            <span class="cv-node-meta">001.jpg … 100.jpg</span>
+          </div>
+
+          <div class="cv-center">
+            <div class="cv-tray" role="group" aria-label="版本对比示例">
+              <button type="button" class="cv-tile" data-hint="v1（基线版）：整体稳定，局部细节处理偏保守。">
+                <span class="cv-tile-name">v1</span>
+                <span class="cv-tile-tag">3.8 ★</span>
+              </button>
+              <button type="button" class="cv-tile" data-hint="v2：去瑕疵更干净，但偶发皮肤纹理发糊（已标 2 处锚点）。">
+                <span class="cv-tile-name">v2</span>
+                <span class="cv-tile-tag">4.1 ★</span>
+              </button>
+              <button type="button" class="cv-tile cv-tile--best is-active" data-hint="v3（★ 最佳）：整批最佳占比 64%，自然度与稳定性综合最优。">
+                <span class="cv-tile-name">v3</span>
+                <span class="cv-tile-tag">★ 最佳</span>
+              </button>
+              <button type="button" class="cv-tile" data-hint="竞品 1：细节锐度略占优，但复杂光线下容易偏色。">
+                <span class="cv-tile-name">竞品 1</span>
+                <span class="cv-tile-tag">4.3 ★</span>
+              </button>
+              <button type="button" class="cv-tile" data-hint="竞品 2：高饱和讨喜，但多张出现边缘溢色（#1 已标红点锚点）。">
+                <span class="cv-pin" aria-hidden="true"></span>
+                <span class="cv-tile-name">竞品 2</span>
+                <span class="cv-tile-tag">标出问题</span>
+              </button>
+            </div>
+            <p id="cv-status" class="cv-status"><strong>v3（★ 最佳）</strong>：整批最佳占比 64%，自然度与稳定性综合最优。</p>
+          </div>
+
+          <div class="cv-node">
+            <span class="cv-node-label">输出</span>
+            <span class="cv-node-title">可追溯结论</span>
+            <span class="cv-node-meta">胜率 · 锚点 · HTML</span>
+          </div>
+        </div>
+
+        <div class="scene-strip">
+          <div class="scene-col">
+            <span class="scene-kicker">01 · AI 效果验收</span>
+            <h3 class="scene-title">判断新版本涨跌</h3>
+            <p class="scene-desc">面部去瑕疵、美颜或生图更新，拿同一批图过一遍，整体提升还是翻车一目了然。</p>
+          </div>
+          <div class="scene-col">
+            <span class="scene-kicker">02 · 竞品横向对比</span>
+            <h3 class="scene-title">看清强在哪、差在哪</h3>
+            <p class="scene-desc">把自家版本和竞品 1、竞品 2 摆在同一屏放大对照，优劣直接落到具体画面。</p>
+          </div>
+          <div class="scene-col">
+            <span class="scene-kicker">03 · 摄影与修图挑片</span>
+            <h3 class="scene-title">几版修图挑最好</h3>
+            <p class="scene-desc">自己调色出几版或和修图师改稿，并排细看、标出位置、发一份网页报告对齐。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 第三幕：核心细节（非对称 Bento + 鼠标追光与微动效） -->
+    <div class="band band--screen">
+      <section id="features" class="band-inner">
+        <h2>顺手在细节里</h2>
+        <p class="meta">把导入、过图、统计和交付里最磨人的几步，收进一个纯本地窗口。</p>
+
+        <div class="feat-bento">
+          <div class="feat-card feat-card--wide">
+            <div class="feat-head">
+              <span class="feat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+              </span>
+              <h3 class="feat-title">选目录自动配对，键盘一路刷完上百张</h3>
+            </div>
+            <p class="feat-desc">把 <code>原图/</code>、<code>v1/</code>、<code>竞品1/</code> 分开放，选好总文件夹就能自动按照片归成一组组（带不同后缀也能智能对上）；方向键切照片、切版本，放大拖动全屏同步。</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-head">
+              <span class="feat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M7 5l1.5-2h7L17 5"/></svg>
+              </span>
+              <h3 class="feat-title">RAW 原片直看 <span class="tag-new">v1.5</span></h3>
+            </div>
+            <p class="feat-desc">不用先转 JPG，直接把相机原片和处理版摆在一起查细节，尽量按原图色彩显示。</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-head">
+              <span class="feat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+              </span>
+              <h3 class="feat-title">打星、设最佳、看统计</h3>
+            </div>
+            <p class="feat-desc">每组挑出最佳，整批看完直接看各版本胜率和均分；改动随时本地自动保存。</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-head">
+              <span class="feat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+              </span>
+              <h3 class="feat-title">离线网页报告</h3>
+            </div>
+            <p class="feat-desc">对比图、评分和锚点一键打包成单页 HTML，免装软件浏览器直看。<a class="cl-link" href="./demo-report/" target="_blank" rel="noreferrer">看示例 ↗</a></p>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-head">
+              <span class="feat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 3 8 12 13 21 8 12 3"/><polyline points="3 13 12 18 21 13"/><polyline points="3 17.5 12 22 21 17.5"/></svg>
+              </span>
+              <h3 class="feat-title">蒙版与边缘检查</h3>
+            </div>
+            <p class="feat-desc">附带原图、叠加、黑白、抠图四种蒙版视图，方便专门核对发丝与抠图边缘。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 第四幕：背后的想法、三个取舍与收口 -->
+    <div class="band band--alt">
+      <section id="story" class="band-inner">
+        <h2>背后的想法</h2>
+        <div class="story-grid">
+          <div class="story-main">
+            <p>以前比完图，结论总散在聊天记录和截屏里。过几天再问“上次为什么没选这版”，光是翻图和找理由就要半天。我想留一份随时能翻回去看的本地记录：有同一批对比图、有标在画面上的位置，也有当时写下的判断。</p>
+            <p class="quote">“脸侧这块还要再淡一点。”这句话和它指的位置，可以一起留着。</p>
+            <p>我用 Python 和 Qt 配合 AI 辅助编程把它做成支持 macOS 和 Windows 的桌面软件，从 0.5 一路改到 1.5，攒了一千多项自动测试防改坏。它不做修图调色，不做云盘和账号——照片始终留在你自己的硬盘里。</p>
+          </div>
+
+          <div class="story-aside">
+            <p class="story-aside-kicker">做它时的三个取舍</p>
+            <div class="tradeoff-item">
+              <h3>纯本地 + 离线网页，不做在线平台</h3>
+              <p>原片和测试图动辄几十 MB 且不便上云；本地看图、发一份单页 HTML 给协作者，零门槛直接打开。</p>
+            </div>
+            <div class="tradeoff-item">
+              <h3>既打分选最佳，也把批注钉在坐标上</h3>
+              <p>只打分只能知道“不行”，把意见落在具体位置，讨论才能从“感觉怪怪的”变成对着同一处细节说话。</p>
+            </div>
+            <div class="tradeoff-item">
+              <h3>先磨流畅与防丢，再考虑加功能</h3>
+              <p>连看上百张图时，不卡顿、关掉不丢记录，比多加十个按钮更能决定工具会不会每天被用下去。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-band">
+          <div class="cta-band-copy">
+            <h3>想交流或提前试用？</h3>
+            <p>目前仍在持续打磨双平台细节，代码暂放在私有仓库。如果你也在评估 AI 影像效果或常比多版照片，欢迎写信聊聊。</p>
+          </div>
+          <div class="cta-band-actions">
+            <a class="contact-btn contact-btn--dark" href="mailto:makeapzl@gmail.com?subject=想交流或试用%20FocusCull">给我写邮件 →</a>
+            <a class="contact-btn contact-btn--light" href="./demo-report/" target="_blank" rel="noreferrer">体验演示报告 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer band-inner">
+        <p class="small">© <span id="year">2026</span> makeapp · <a href="../">← 返回首页</a> · <a href="mailto:makeapzl@gmail.com">邮箱</a> · <a href="https://github.com/makeaplo" target="_blank" rel="noreferrer">GitHub</a></p>
+      </footer>
+    </div>
 
   </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* 4 张真机截图切换（预加载 + 柔和过渡 + 智能居中） */
+    (function () {
+      var showcase = document.getElementById('showcase');
+      var tabsWrap = document.querySelector('.shot-tabs-wrap');
+      var note = document.querySelector('.shot-note');
+      var tabs = document.querySelectorAll('.shot-tab');
+      var img = document.getElementById('fc-shot-img');
+      var cap = document.getElementById('fc-shot-cap');
+      if (!tabs.length || !img || !cap) return;
+
+      // 空闲时预加载另外 3 张图，点击切换零闪烁
+      window.addEventListener('load', function () {
+        tabs.forEach(function (b) {
+          if (b.dataset.src && b.dataset.src !== img.getAttribute('src')) {
+            var pre = new Image();
+            pre.src = b.dataset.src;
+          }
+        });
+      });
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('on', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          if (img.getAttribute('src') !== btn.dataset.src) {
+            img.classList.add('is-swapping');
+            img.onload = function () { img.classList.remove('is-swapping'); };
+            img.src = btn.dataset.src;
+            setTimeout(function () { img.classList.remove('is-swapping'); }, 240);
+          }
+          img.alt = btn.dataset.alt;
+          cap.textContent = btn.dataset.cap;
+          if (showcase && tabsWrap && note && window.innerWidth > 768) {
+            var topRect = tabsWrap.getBoundingClientRect();
+            var botRect = note.getBoundingClientRect();
+            if (topRect.top < 16 || botRect.bottom > window.innerHeight - 16) {
+              var boxH = botRect.bottom - topRect.top;
+              var desiredTop = Math.max(20, (window.innerHeight - boxH) / 2);
+              window.scrollTo({ top: Math.max(0, window.scrollY + topRect.top - desiredTop), behavior: 'smooth' });
+            }
+          }
+        });
+      });
+    })();
+
+    /* 第二幕：版本小卡交互提示 */
+    (function () {
+      var tiles = document.querySelectorAll('.cv-tile');
+      var status = document.getElementById('cv-status');
+      if (!tiles.length || !status) return;
+      function activate(tile) {
+        tiles.forEach(function (t) { t.classList.toggle('is-active', t === tile); });
+        var parts = (tile.dataset.hint || '').split('：');
+        if (parts.length >= 2) {
+          status.innerHTML = '<strong>' + parts[0] + '</strong>：' + parts.slice(1).join('：');
+        } else {
+          status.textContent = tile.dataset.hint || '';
+        }
+      }
+      tiles.forEach(function (tile) {
+        tile.addEventListener('mouseenter', function () { activate(tile); });
+        tile.addEventListener('focus', function () { activate(tile); });
+        tile.addEventListener('click', function () { activate(tile); });
+      });
+    })();
+  </script>
 </body>
 </html>

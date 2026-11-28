@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <title>验收报告 - FocusCull v1.5 离线报告演示</title>
+    <style>
+        :root { --primary: #007ACC; --dark: #2c3e50; --light: #f4f6f8; --danger: #e74c3c; --success: #27ae60; --gold: #f1c40f; --toolbar-height: 172px; }
+        body { font-family: -apple-system, sans-serif; margin: 0; padding: 20px; padding-top: calc(var(--toolbar-height) + 18px); background: var(--light); color: #333; }
+        .toolbar { position: fixed; top: 0; left: 0; width: 100%; min-height: 64px; background: var(--dark); color: white; z-index: 900; display: flex; align-items: center; gap: 12px; padding: 10px 20px; box-sizing: border-box; flex-wrap: wrap; }
+        .toolbar-group { display: flex; align-items: center; gap: 8px; }
+        .toolbar-spacer { margin-left: auto; }
+        .pagination-btn {
+            padding: 6px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            cursor: pointer;
+        }
+        .pagination-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .pagination-info { font-size: 13px; opacity: 0.9; min-width: 104px; text-align: center; }
+        .report-shell { max-width: 1680px; margin: 0 auto; }
+        .report-overview { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.4fr); gap: 16px; margin-bottom: 16px; }
+        .report-brief, .issue-overview, .table-shell { background: white; border: 1px solid #dde4ec; border-radius: 8px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
+        .report-brief { padding: 18px 20px; }
+        .report-kicker { color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 0; margin-bottom: 6px; }
+        .report-title { margin: 0; color: #1f2d3d; font-size: 24px; line-height: 1.2; }
+        .report-conclusion { margin-top: 10px; padding: 9px 11px; border-radius: 6px; background: #eaf7ef; color: #17633a; font-weight: 700; }
+        .report-conclusion.blocking { background: #fff0ef; color: #b7352d; }
+        .report-current-view { margin-top: 10px; color: #5b6b7b; font-size: 13px; line-height: 1.5; }
+        .report-meta { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+        .report-meta-chip { display: inline-flex; align-items: center; max-width: 100%; border: 1px solid #d3dde8; background: #f7fafc; color: #4b5c6d; border-radius: 999px; padding: 4px 8px; font-size: 11px; line-height: 1.35; word-break: break-word; }
+        .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 10px; }
+        .metric-card { background: #ffffff; border: 1px solid #dde4ec; border-radius: 8px; padding: 12px; min-height: 72px; box-sizing: border-box; }
+        .metric-label { color: #667788; font-size: 12px; line-height: 1.3; }
+        .metric-value { color: #1f2d3d; font-size: 26px; font-weight: 800; line-height: 1.2; margin-top: 6px; }
+        .metric-value.warning { color: #c0392b; }
+        .metric-value.primary { color: var(--primary); }
+        .issue-overview { padding: 14px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .issue-overview-title { font-weight: 700; color: #1f2d3d; margin-right: 4px; }
+        .issue-chip { border: 1px solid #d3dde8; background: #f7fafc; color: #34495e; border-radius: 999px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+        .issue-chip:hover { border-color: var(--primary); color: var(--primary); background: #eef7ff; }
+        .issue-empty { color: #7b8a99; font-size: 13px; }
+        .best-overview { background: white; border: 1px solid #dde4ec; border-radius: 8px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); margin-bottom: 16px; padding: 14px 16px; }
+        .pair-summary { background: white; border: 1px solid #dde4ec; border-radius: 8px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); margin-bottom: 16px; padding: 12px 16px; color: #34495e; font-size: 13px; line-height: 1.6; white-space: pre-line; }
+        .pair-summary strong { color: #1f2d3d; }
+        .rating-overview { background: linear-gradient(135deg, #edf9ff, #ffffff); border: 1px solid #8bd3f5; border-left: 5px solid #1688c5; border-radius: 8px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); margin-bottom: 16px; padding: 14px 16px; }
+        .rating-overview-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+        .rating-overview-title { color: #0d5f92; font-size: 16px; font-weight: 800; }
+        .rating-overview-subtitle { color: #587185; font-size: 12px; }
+        .rating-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 10px; }
+        .rating-summary-card { border: 1px solid #b6deef; border-radius: 8px; background: rgba(255,255,255,0.88); padding: 10px 12px; }
+        .rating-summary-label { color: #356176; font-size: 12px; font-weight: 700; }
+        .rating-summary-value { color: #123e57; font-size: 22px; font-weight: 800; margin-top: 3px; }
+        .rating-summary-meta { color: #587185; font-size: 12px; margin-top: 3px; }
+        .rating-version-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+        .rating-version-group { border: 1px solid #d8e9f1; border-radius: 8px; background: rgba(255,255,255,0.72); padding: 9px 10px; }
+        .rating-version-group-title { color: #234e66; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+        .rating-version-line { color: #4c6575; font-size: 12px; line-height: 1.55; word-break: break-word; }
+        .best-overview-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+        .best-overview-title { color: #1f2d3d; font-weight: 800; }
+        .best-overview-subtitle { color: #6b7c8f; font-size: 12px; }
+        .best-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+        .best-stat-card { border: 1px solid #e2e8f0; border-radius: 8px; background: #fbfdff; padding: 10px 12px; min-width: 0; }
+        .best-stat-label { color: #637587; font-size: 12px; word-break: break-word; }
+        .best-stat-value { color: #1f2d3d; font-size: 22px; font-weight: 800; margin-top: 4px; }
+        .best-stat-bar { height: 6px; background: #edf2f7; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+        .best-stat-bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+        .best-role-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+        .best-role-card { border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; padding: 9px 10px; }
+        .best-role-title { color: #27384a; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+        .best-role-line { color: #667788; font-size: 12px; line-height: 1.45; word-break: break-word; }
+        .repair-list { background: white; border: 1px solid #dde4ec; border-radius: 8px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); margin-bottom: 16px; padding: 14px 16px; }
+        .repair-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+        .repair-list-title { color: #1f2d3d; font-weight: 800; }
+        .repair-list-subtitle { color: #6b7c8f; font-size: 12px; }
+        .repair-list-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .repair-card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #fbfdff; text-align: left; }
+        .repair-card-title { color: #27384a; font-size: 13px; font-weight: 800; line-height: 1.35; word-break: break-word; }
+        .repair-card-meta { color: #6b7c8f; font-size: 12px; margin-top: 4px; line-height: 1.4; word-break: break-word; }
+        .repair-card-action { margin-top: 8px; border: 1px solid #cdd9e5; background: white; color: #2f6f9f; border-radius: 6px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
+        .repair-card-action:hover { border-color: var(--primary); color: var(--primary); background: #eef7ff; }
+        .table-shell { padding: 5px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; background: white; }
+        th { background: #34495e; color: white; padding: 12px; }
+        .content-version-header th { background: #263f57; color: #dcecff; padding: 7px 8px; font-size: 12px; border-right: 2px solid #ffffff; }
+        .floating-column-header {
+            position: fixed;
+            top: var(--toolbar-height);
+            left: 0;
+            width: 100%;
+            z-index: 820;
+            display: none;
+            grid-auto-flow: column;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+            pointer-events: none;
+        }
+        .floating-column-header.show { display: grid; }
+        .floating-column-header-cell { background: #34495e; color: white; padding: 12px; text-align: center; font-weight: 700; border-left: 1px solid rgba(255,255,255,0.18); }
+        td { border: 1px solid #eee; padding: 8px; text-align: center; vertical-align: top; position: relative; }
+        .best-cell { background-color: #fff0f0; border: 2px solid var(--danger) !important; }
+        .best-badge { position: absolute; top: 0; right: 0; background: var(--danger); color: white; font-size: 11px; padding: 2px 6px; font-weight: bold; z-index: 10; }
+        .not-applicable-cell { background: #f5f7fa; color: #9aa7b4; }
+        .not-applicable-label { padding: 20px 8px; font-size: 12px; }
+        .img-container { position: relative; display: inline-block; width: 100%; }
+        .img-container img { width: 100%; height: auto; border-radius: 4px; display: block; }
+        .annotation-layer { position: absolute; inset: 0; pointer-events: none; }
+        .annotation-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            transform: translate(-50%, -50%);
+            background: #ffb347;
+            border: 2px solid #6a3c00;
+            color: #2a1407;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            user-select: none;
+        }
+        .annotation-dot:hover {
+            background: #ff9042;
+        }
+        .annotation-panel {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            max-width: 240px;
+            background: rgba(0, 0, 0, 0.85);
+            color: #f4f7fb;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            text-align: left;
+            white-space: pre-wrap;
+            z-index: 30;
+            display: none;
+        }
+        .annotation-panel.show { display: block; }
+        .file-name { font-size: 11px; color: #888; margin-top: 6px; word-break: break-all; }
+        .star-display { color: var(--gold); font-size: 14px; margin-top: 2px; letter-spacing: 2px; }
+        .score-display { display: inline-flex; align-items: center; gap: 4px; color: #8fd3ff; font-size: 13px; margin-top: 4px; padding: 2px 7px; border-radius: 999px; background: rgba(65, 170, 255, 0.14); border: 1px solid rgba(65, 170, 255, 0.45); font-weight: 700; }
+        .score-display.score-zero { color: #ffb6ac; background: rgba(231, 76, 60, 0.12); border-color: rgba(231, 76, 60, 0.42); }
+        .issue-list { margin: 6px auto 0; max-width: 94%; color: #666; font-size: 12px; line-height: 1.45; text-align: left; word-break: break-word; }
+        .issue-line { margin-top: 2px; }
+        .filter-hit { outline: 3px solid rgba(0, 122, 204, 0.38); outline-offset: 2px; border-radius: 6px; }
+        .comment-badge { position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.7); color: white; font-size: 12px; padding: 2px 6px; border-radius: 10px; cursor: help; }
+        .comment-badge:hover::after { content: attr(title); position: absolute; bottom: 100%; right: 0; background: #333; color: #fff; padding: 6px; border-radius: 4px; white-space: pre-wrap; width: max-content; max-width: 200px; text-align: left; margin-bottom: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 20; }
+        select { padding: 6px; border-radius: 4px; border: none; }
+        .lightbox { position: fixed; inset: 0; background: rgba(10, 15, 20, 0.94); display: none; z-index: 5000; }
+        .lightbox.show { display: block; }
+        .lightbox-content { position: absolute; inset: 28px; display: flex; align-items: center; justify-content: center; }
+        .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .lightbox-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: none; border-radius: 999px; background: rgba(255,255,255,0.12); color: #fff; font-size: 24px; cursor: pointer; }
+        .lightbox-info { position: absolute; left: 20px; bottom: 16px; color: #d7e8f8; font-size: 13px; opacity: 0.95; max-width: min(760px, 70%); line-height: 1.5; white-space: pre-wrap; }
+        .lightbox-annotation-layer { position: absolute; inset: 28px; pointer-events: none; z-index: 5100; }
+        .lightbox-annotation-dot {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            transform: translate(-50%, -50%);
+            background: #ffb347;
+            border: 2px solid #6a3c00;
+            color: #2a1407;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            user-select: none;
+        }
+        .lightbox-annotation-panel {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            max-width: 420px;
+            background: rgba(0, 0, 0, 0.82);
+            color: #f2f6ff;
+            border-radius: 8px;
+            padding: 10px 12px;
+            white-space: pre-wrap;
+            font-size: 13px;
+            display: none;
+        }
+        .lightbox-annotation-panel.show { display: block; }
+        .lightbox-nav { position: absolute; width: 44px; height: 44px; border: none; border-radius: 999px; background: rgba(255,255,255,0.12); color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 5300; }
+        .lightbox-nav.left { left: 16px; top: 50%; transform: translateY(-50%); }
+        .lightbox-nav.right { right: 16px; top: 50%; transform: translateY(-50%); }
+        .lightbox-nav.up { top: 16px; left: 50%; transform: translateX(-50%); }
+        .lightbox-nav.down { bottom: 16px; left: 50%; transform: translateX(-50%); }
+        @media (max-width: 900px) {
+            body { padding-left: 12px; padding-right: 12px; }
+            .report-overview { grid-template-columns: 1fr; }
+            .metric-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+            .best-stat-grid, .best-role-list, .rating-version-groups { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script>
+        window.INJECTED_SELECTIONS = {"01_川西雪山":"自然通透","02_窗边小猫":"自然通透","03_秋日公路":"胶片暖调"};
+        window.INJECTED_RATINGS = {"01_川西雪山":{"自然通透":5,"胶片暖调":4,"偏艳高对比":3},"02_窗边小猫":{"自然通透":5,"胶片暖调":4,"偏艳高对比":3},"03_秋日公路":{"自然通透":4,"胶片暖调":5,"偏艳高对比":3}};
+        window.INJECTED_SCORES = {};
+        window.INJECTED_COMMENTS = {"01_川西雪山":{"自然通透":"雪山高光和湖面倒影都保住了，整体最耐看。"},"02_窗边小猫":{"自然通透":"毛发纹理和眼神光都保留得很自然。"},"03_秋日公路":{"胶片暖调":"黄昏暖色调和秋叶氛围更贴合。"}};
+        window.INJECTED_COMMENT_CATEGORIES = {"01_川西雪山":{"自然通透":"pass"},"02_窗边小猫":{"自然通透":"pass"},"03_秋日公路":{"胶片暖调":"pass"}};
+        window.INJECTED_ANNOTATIONS = {"01_川西雪山":{"偏艳高对比":[{"x":0.58,"y":0.22,"text":"天空颜色偏艳，饱和度拉回一点更自然","keywords":["过饱和"],"category":"fail"}]},"02_窗边小猫":{"偏艳高对比":[{"x":0.46,"y":0.35,"text":"毛发偏橙且暗部发闷，对比度偏高","keywords":["偏色","暗部发闷"],"category":"fail"}]},"03_秋日公路":{"偏艳高对比":[{"x":0.34,"y":0.58,"text":"左侧树丛饱和过高，暗部层次有损失","keywords":["过饱和","暗部发闷"],"category":"fail"}]}};
+        window.INJECTED_ISSUE_KEYWORDS = [{"text":"过饱和","category":"fail"},{"text":"偏色","category":"fail"},{"text":"暗部发闷","category":"fail"}];
+        window.INJECTED_BEST_STATS = {"total_groups":3,"comparable_count":3,"effective_comparison_count":3,"selected_count":3,"unselected_count":0,"by_folder":[{"folder":"自然通透","count":2,"effective_comparison_count":3,"best_rate_ratio":66.67},{"folder":"胶片暖调","count":1,"effective_comparison_count":3,"best_rate_ratio":33.33},{"folder":"偏艳高对比","count":0,"effective_comparison_count":3,"best_rate_ratio":0.0}],"by_role":[]};
+        window.INJECTED_REPORT_META = {"generated_at":"2026-11-29T01:20:00+08:00","project_name":"FocusCull v1.5 离线报告演示","base_path":"演示工作区","folder_count":4,"stem_count":3,"workspace_stem_count":3,"visible_group_count":3,"total_cells":12,"file_cells":12,"missing_cells":0,"matrix_total_cells":12,"matrix_missing_cells":0,"grouped_total_cells":12,"grouped_missing_cells":0,"public_version":"1.5","internal_version":"","branch":"","commit":"","package_name":"","smart_match_ruleset":"","has_mask_review_roles":false};
+        window.INJECTED_CONTENT_VERSION_GROUPS = [{"key":"default","label":"全部版本","folders":["原图","自然通透","胶片暖调","偏艳高对比"]}];
+    </script>
+</head>
+<body>
+    <div class="toolbar">
+        <a href="../" style="color:#9fd3ff;text-decoration:none;font-size:13px;font-weight:600;padding:5px 10px;border:1px solid rgba(159,211,255,.35);border-radius:6px;white-space:nowrap;">← 返回 FocusCull 介绍</a>
+        <div class="toolbar-group" style="font-weight: bold; font-size: 18px;">📸 离线交付报告</div>
+        <div id="contentVersionViewControls" class="toolbar-group">
+            <span style="font-size:13px; opacity:0.8; margin-right:8px;">🧭 版本视图：</span>
+            <select id="versionViewModeSelect" onchange="onVersionViewModeChange()">
+                <option value="GROUPED">按内容版本分组</option>
+                <option value="ACTUAL">实际版本</option>
+            </select>
+        </div>
+        <div id="contentVersionGroupControls" class="toolbar-group">
+            <span style="font-size:13px; opacity:0.8; margin-right:8px;">🗂️ 内容版本：</span>
+            <select id="contentVersionGroupSelect" onchange="onContentVersionGroupChange()">
+                <option value="ALL_GROUPS">全部内容版本</option>
+            </select>
+        </div>
+        <div class="toolbar-group">
+            <span style="font-size:13px; opacity:0.8; margin-right:8px;">👁️ 筛选：</span>
+            <select id="filterSelect" onchange="onFilterChange('mode')">
+                <option value="ALL">显示全部图片</option>
+                <option value="SCORE_9">9分图片</option>
+                <option value="SCORE_0">0分图片</option>
+                <option value="HAS_ISSUE">全部问题记录</option>
+                <option value="FAIL_REVIEW">❌ 必须修改</option>
+                <option value="PASS_REVIEW">✅ 通过（含仅记录）</option>
+                <option value="RECORD_REVIEW">📝 仅记录</option>
+                <option value="MISSING_IMAGE">缺图项</option>
+                <option value="UNSCORED">未评分图片</option>
+                <option value="ISSUE_GROUP">相同问题聚合</option>
+            </select>
+        </div>
+        <div id="actualFolderFilterControls" class="toolbar-group">
+            <span style="font-size:13px; opacity:0.8; margin-right:8px;">📁 版本：</span>
+            <select id="folderFilterSelect" onchange="onFolderFilterChange()">
+                <option value="ALL">全部版本</option>
+            </select>
+        </div>
+        <div class="toolbar-group">
+            <span style="font-size:13px; opacity:0.8; margin-right:8px;">🏷️ 问题：</span>
+            <select id="issueGroupSelect" onchange="onIssueGroupChange()">
+                <option value="">全部问题</option>
+            </select>
+        </div>
+        <div class="toolbar-group">
+            <span style="font-size:13px; opacity:0.8;">📄 分页：</span>
+            <button id="pagePrevBtn" class="pagination-btn" onclick="changePage(-1)">上一页</button>
+            <span id="pageInfoText" class="pagination-info"></span>
+            <button id="pageNextBtn" class="pagination-btn" onclick="changePage(1)">下一页</button>
+        </div>
+        <div class="toolbar-spacer" style="font-size: 13px; opacity: 0.9;" id="statusText"></div>
+    </div>
+    <div id="floatingColumnHeader" class="floating-column-header" aria-hidden="true"></div>
+    <main class="report-shell">
+        <section id="reportOverview" class="report-overview">
+            <div class="report-brief">
+                <div class="report-kicker">交付阅读总览</div>
+                <h1 class="report-title">FocusCull v1.5 离线报告演示</h1>
+                <div id="reportConclusion" class="report-conclusion"></div>
+                <div id="reportCurrentViewText" class="report-current-view"></div>
+                <div id="reportMetaPanel" class="report-meta"></div>
+            </div>
+            <div class="metric-grid" aria-label="报告指标">
+                <div class="metric-card"><div class="metric-label">全部组</div><div id="metricTotalGroups" class="metric-value">0</div></div>
+                <div class="metric-card"><div class="metric-label">当前筛选</div><div id="metricVisibleGroups" class="metric-value primary">0</div></div>
+                <div class="metric-card"><div class="metric-label">有效比较组</div><div id="metricBestGroups" class="metric-value">0</div></div>
+                <div class="metric-card"><div class="metric-label">问题记录组</div><div id="metricIssueGroups" class="metric-value">0</div></div>
+                <div class="metric-card"><div class="metric-label">必须修改组</div><div id="metricFailGroups" class="metric-value warning">0</div></div>
+                <div class="metric-card"><div class="metric-label">缺图单元</div><div id="metricMissingCells" class="metric-value">0</div></div>
+                <div class="metric-card"><div class="metric-label">已评分</div><div id="metricScoredCells" class="metric-value">0</div></div>
+                <div class="metric-card"><div class="metric-label">已星标</div><div id="metricStarredCells" class="metric-value">0</div></div>
+            </div>
+        </section>
+        <section id="reportIssueOverview" class="issue-overview" aria-label="问题概览"></section>
+        <section id="reportRatingOverview" class="rating-overview" aria-label="星标平均"></section>
+        <section id="reportPairSummary" class="pair-summary" aria-label="配对评分摘要"></section>
+        <section id="reportBestOverview" class="best-overview" aria-label="最佳版本概览"></section>
+        <section id="repairList" class="repair-list" aria-label="待修清单"></section>
+        <section class="table-shell">
+            <table id="mainTable">
+                <thead>
+                    <tr id="contentVersionHeader" class="content-version-header"></tr>
+                    <tr id="tableHeader"></tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </section>
+    </main>
+    <div id="lightbox" class="lightbox" onclick="onLightboxBackdropClick(event)">
+        <button class="lightbox-close" aria-label="关闭大图" title="关闭" onclick="closeLightbox(event)">×</button>
+        <button class="lightbox-nav left" aria-label="查看上一个版本" title="上一个版本（←，组内循环）" onclick="moveLightbox(0, -1, event)">←</button>
+        <button class="lightbox-nav right" aria-label="查看下一个版本" title="下一个版本（→，组内循环）" onclick="moveLightbox(0, 1, event)">→</button>
+        <button class="lightbox-nav up" aria-label="查看上一组图片" title="上一组图片" onclick="moveLightbox(-1, 0, event)">↑</button>
+        <button class="lightbox-nav down" aria-label="查看下一组图片" title="下一组图片" onclick="moveLightbox(1, 0, event)">↓</button>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="当前查看的图片">
+        </div>
+        <div id="lightboxAnnotationLayer" class="lightbox-annotation-layer"></div>
+        <div id="lightboxAnnotationPanel" class="lightbox-annotation-panel"></div>
+        <div id="lightboxInfo" class="lightbox-info"></div>
+    </div>
+    <script>
+        const rawData = [{"stem":"01_川西雪山","featured":false,"files":{"原图":"./img/orig_01.jpg","自然通透":"./img/natural_01.jpg","胶片暖调":"./img/warm_01.jpg","偏艳高对比":"./img/vivid_01.jpg"},"file_names":{"原图":"01_川西雪山.jpg","自然通透":"01_川西雪山.jpg","胶片暖调":"01_川西雪山.jpg","偏艳高对比":"01_川西雪山.jpg"},"content_versions":["default"]},{"stem":"02_窗边小猫","featured":false,"files":{"原图":"./img/orig_02.jpg","自然通透":"./img/natural_02.jpg","胶片暖调":"./img/warm_02.jpg","偏艳高对比":"./img/vivid_02.jpg"},"file_names":{"原图":"02_窗边小猫.jpg","自然通透":"02_窗边小猫.jpg","胶片暖调":"02_窗边小猫.jpg","偏艳高对比":"02_窗边小猫.jpg"},"content_versions":["default"]},{"stem":"03_秋日公路","featured":false,"files":{"原图":"./img/orig_03.jpg","自然通透":"./img/natural_03.jpg","胶片暖调":"./img/warm_03.jpg","偏艳高对比":"./img/vivid_03.jpg"},"file_names":{"原图":"03_秋日公路.jpg","自然通透":"03_秋日公路.jpg","胶片暖调":"03_秋日公路.jpg","偏艳高对比":"03_秋日公路.jpg"},"content_versions":["default"]}];
+        const folders = ["原图","自然通透","胶片暖调","偏艳高对比"];
+        const contentVersionGroups = Array.isArray(window.INJECTED_CONTENT_VERSION_GROUPS)
+            ? window.INJECTED_CONTENT_VERSION_GROUPS
+            : [];
+        const hasContentVersionPairs = contentVersionGroups.some(group =>
+            Array.isArray(group.folders) && group.folders.length > 1
+        );
+        const issueKeywords = Array.isArray(window.INJECTED_ISSUE_KEYWORDS) ? window.INJECTED_ISSUE_KEYWORDS : [];
+        const PAGE_SIZE = 20;
+        let currentFilteredData = [];
+        let currentRenderData = [];
+        let currentVisibleFolders = [];
+        let currentPage = 1;
+        let currentTotalPages = 1;
+        let lightboxRow = -1;
+        let lightboxCol = -1;
+
+        window.onload = function() {
+            populateContentVersionFilter();
+            populateFolderFilter();
+            syncVersionViewControls();
+            populateIssueGroupFilter();
+            render();
+            syncToolbarOffset();
+            watchToolbarOffset();
+            window.addEventListener("resize", syncToolbarOffset);
+            window.addEventListener("resize", syncFloatingColumnHeader);
+            window.addEventListener("scroll", syncFloatingColumnHeader, { passive: true });
+        };
+
+        function syncToolbarOffset() {
+            const toolbar = document.querySelector(".toolbar");
+            if (!toolbar) return;
+            document.documentElement.style.setProperty("--toolbar-height", `${Math.ceil(toolbar.getBoundingClientRect().height)}px`);
+        }
+
+        function watchToolbarOffset() {
+            const toolbar = document.querySelector(".toolbar");
+            if (!toolbar || typeof ResizeObserver === "undefined") return;
+            const observer = new ResizeObserver(syncToolbarOffset);
+            observer.observe(toolbar);
+        }
+
+        function syncFloatingColumnHeader() {
+            const floating = document.getElementById("floatingColumnHeader");
+            const tableShell = document.querySelector(".table-shell");
+            const header = document.getElementById("tableHeader");
+            if (!floating || !tableShell || !header || currentVisibleFolders.length === 0) return;
+            const shellRect = tableShell.getBoundingClientRect();
+            const headerRect = header.getBoundingClientRect();
+            const toolbarHeight = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--toolbar-height")) || 0;
+            const shouldShow = headerRect.bottom <= toolbarHeight && shellRect.bottom > toolbarHeight + 40;
+            floating.classList.toggle("show", shouldShow);
+            floating.style.left = `${Math.max(0, shellRect.left + 5)}px`;
+            floating.style.width = `${Math.max(0, shellRect.width - 10)}px`;
+            floating.style.gridTemplateColumns = `repeat(${currentVisibleFolders.length}, minmax(0, 1fr))`;
+        }
+
+        function renderFloatingColumnHeader(visibleFolders) {
+            const floating = document.getElementById("floatingColumnHeader");
+            if (!floating) return;
+            floating.innerHTML = "";
+            visibleFolders.forEach((folder) => {
+                const cell = document.createElement("div");
+                cell.className = "floating-column-header-cell";
+                cell.innerText = folder;
+                floating.appendChild(cell);
+            });
+            syncFloatingColumnHeader();
+        }
+
+        function isGroupedVersionView() {
+            const select = document.getElementById("versionViewModeSelect");
+            return hasContentVersionPairs && select && select.value === "GROUPED";
+        }
+
+        function getSelectedContentVersionKey() {
+            const select = document.getElementById("contentVersionGroupSelect");
+            return select ? select.value : "ALL_GROUPS";
+        }
+
+        function getContentVersionGroup(key) {
+            return contentVersionGroups.find(group => String(group.key) === String(key)) || null;
+        }
+
+        function contentVersionKeysForItem(item) {
+            if (Array.isArray(item.content_versions) && item.content_versions.length > 0) {
+                return item.content_versions.map(key => String(key));
+            }
+            const itemFiles = item.files || {};
+            return contentVersionGroups
+                .filter(group => (group.folders || []).some(folder => itemFiles[folder]))
+                .map(group => String(group.key));
+        }
+
+        function itemBelongsToContentVersion(item, key) {
+            return contentVersionKeysForItem(item).includes(String(key));
+        }
+
+        function usesContentVersionApplicability() {
+            return contentVersionGroups.some(
+                group => Array.from(group.folders || []).length > 1
+            );
+        }
+
+        function expectedFoldersForItem(item) {
+            if (!isGroupedVersionView()) {
+                const selectedFolder = getSelectedFolder();
+                if (selectedFolder && selectedFolder !== "ALL") {
+                    return [selectedFolder];
+                }
+                if (!usesContentVersionApplicability()) {
+                    return folders;
+                }
+            }
+            const selectedKey = getSelectedContentVersionKey();
+            if (isGroupedVersionView() && selectedKey !== "ALL_GROUPS") {
+                const group = getContentVersionGroup(selectedKey);
+                return group ? Array.from(group.folders || []) : [];
+            }
+            const keys = new Set(contentVersionKeysForItem(item));
+            return Array.from(new Set(
+                contentVersionGroups
+                    .filter(group => keys.has(String(group.key)))
+                    .flatMap(group => Array.from(group.folders || []))
+            ));
+        }
+
+        function getBaseScopeData() {
+            if (!isGroupedVersionView()) return rawData;
+            const selectedKey = getSelectedContentVersionKey();
+            if (selectedKey === "ALL_GROUPS") return rawData;
+            return rawData.filter(item => itemBelongsToContentVersion(item, selectedKey));
+        }
+
+        function populateContentVersionFilter() {
+            const select = document.getElementById("contentVersionGroupSelect");
+            if (!select) return;
+            contentVersionGroups.forEach(group => {
+                const option = document.createElement("option");
+                option.value = String(group.key);
+                option.innerText = String(group.label || group.key);
+                select.appendChild(option);
+            });
+        }
+
+        function syncVersionViewControls() {
+            const viewControls = document.getElementById("contentVersionViewControls");
+            const groupControls = document.getElementById("contentVersionGroupControls");
+            const actualFolderControls = document.getElementById("actualFolderFilterControls");
+            const modeSelect = document.getElementById("versionViewModeSelect");
+            if (!hasContentVersionPairs && modeSelect) modeSelect.value = "ACTUAL";
+            if (viewControls) viewControls.style.display = hasContentVersionPairs ? "" : "none";
+            const grouped = isGroupedVersionView();
+            if (groupControls) groupControls.style.display = grouped ? "" : "none";
+            if (actualFolderControls) actualFolderControls.style.display = grouped ? "none" : "";
+        }
+
+        function onVersionViewModeChange() {
+            currentPage = 1;
+            closeLightbox();
+            const folderSelect = document.getElementById("folderFilterSelect");
+            if (folderSelect) folderSelect.value = "ALL";
+            syncVersionViewControls();
+            refreshIssueGroupFilter();
+            render();
+        }
+
+        function onContentVersionGroupChange() {
+            currentPage = 1;
+            closeLightbox();
+            refreshIssueGroupFilter();
+            render();
+        }
+
+        function onFilterChange(source = "") {
+            if (source === "mode") {
+                const modeSelect = document.getElementById("filterSelect");
+                const issueSelect = document.getElementById("issueGroupSelect");
+                if (modeSelect && issueSelect && modeSelect.value !== "ISSUE_GROUP") {
+                    issueSelect.value = "";
+                }
+            }
+            currentPage = 1;
+            closeLightbox();
+            render();
+        }
+
+        function onFolderFilterChange() {
+            refreshIssueGroupFilter();
+            onFilterChange();
+        }
+
+        function onIssueGroupChange() {
+            const issueSelect = document.getElementById("issueGroupSelect");
+            const modeSelect = document.getElementById("filterSelect");
+            if (issueSelect && issueSelect.value && modeSelect) {
+                modeSelect.value = "ISSUE_GROUP";
+            } else if (modeSelect && modeSelect.value === "ISSUE_GROUP") {
+                modeSelect.value = "ALL";
+            }
+            onFilterChange();
+        }
+
+        function populateFolderFilter() {
+            const select = document.getElementById("folderFilterSelect");
+            folders.forEach((folder) => {
+                const option = document.createElement("option");
+                option.value = folder;
+                option.innerText = folder;
+                select.appendChild(option);
+            });
+        }
+
+        function populateIssueGroupFilter() {
+            refreshIssueGroupFilter();
+        }
+
+        function refreshIssueGroupFilter() {
+            const select = document.getElementById("issueGroupSelect");
+            if (!select) return;
+            const previous = select.value;
+            select.innerHTML = "";
+            const allOption = document.createElement("option");
+            allOption.value = "";
+            allOption.innerText = "全部问题";
+            select.appendChild(allOption);
+            const entries = buildIssueAggregation(getSelectedFolder());
+            entries.forEach((entry) => {
+                const option = document.createElement("option");
+                option.value = entry.key;
+                option.innerText = `${entry.text}（${entry.count}组 · ${issueOutcomeCountLabel(entry)}）`;
+                select.appendChild(option);
+            });
+            if (previous && entries.some(entry => entry.key === previous)) {
+                select.value = previous;
+            }
+        }
+
+        function render() {
+            const mode = document.getElementById("filterSelect").value;
+            currentVisibleFolders = getVisibleFolders();
+            renderTableHeader(currentVisibleFolders);
+            currentFilteredData = filterDataByMode(mode);
+            currentTotalPages = Math.max(1, Math.ceil(currentFilteredData.length / PAGE_SIZE));
+            if (currentPage > currentTotalPages) currentPage = currentTotalPages;
+            if (currentPage < 1) currentPage = 1;
+            const pageStart = (currentPage - 1) * PAGE_SIZE;
+            const pageEnd = pageStart + PAGE_SIZE;
+            currentRenderData = currentFilteredData.slice(pageStart, pageEnd);
+
+            const visibleCount = currentRenderData.length;
+            const totalCount = currentFilteredData.length;
+            document.getElementById("statusText").innerText = `共 ${totalCount} 组 · 当前页 ${visibleCount} 组`;
+            document.getElementById("pageInfoText").innerText = `第 ${currentPage} / ${currentTotalPages} 页`;
+            document.getElementById("pagePrevBtn").disabled = currentPage <= 1;
+            document.getElementById("pageNextBtn").disabled = currentPage >= currentTotalPages;
+            updateReportOverview(mode);
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+
+            currentRenderData.forEach((item, rowIndex) => {
+                const tr = document.createElement("tr");
+                const expectedFolders = new Set(expectedFoldersForItem(item));
+                const bestFolder = window.INJECTED_SELECTIONS[item.stem];
+                const itemRatings = window.INJECTED_RATINGS[item.stem] || {};
+                const itemScores = window.INJECTED_SCORES[item.stem] || {};
+                const itemComments = window.INJECTED_COMMENTS[item.stem] || {};
+                const itemCommentCategories = window.INJECTED_COMMENT_CATEGORIES[item.stem] || {};
+                const itemAnnotations = window.INJECTED_ANNOTATIONS[item.stem] || {};
+
+                currentVisibleFolders.forEach((fd, colIndex) => {
+                    const td = document.createElement("td");
+                    if (!expectedFolders.has(fd)) {
+                        td.className = "not-applicable-cell";
+                        td.innerHTML = '<div class="not-applicable-label">不适用</div>';
+                        tr.appendChild(td);
+                        return;
+                    }
+                    if (bestFolder === fd) { td.className = "best-cell"; td.innerHTML = '<div class="best-badge">最佳</div>'; }
+
+                    const path = item.files[fd];
+                    if (path) {
+                        const div = document.createElement('div'); div.className = "img-container";
+                        if (isFilterHit(mode, item, fd)) div.classList.add("filter-hit");
+                        const img = document.createElement('img');
+                        img.src = path;
+                        img.style.cursor = "zoom-in";
+                        img.onclick = () => openLightbox(rowIndex, colIndex);
+                        const divName = document.createElement('div'); divName.className = "file-name"; divName.innerText = reportFileName(item, fd, path);
+                        const annotationLayer = document.createElement('div');
+                        annotationLayer.className = "annotation-layer";
+                        const annotationPanel = document.createElement('div');
+                        annotationPanel.className = "annotation-panel";
+                        renderInlineAnnotations(annotationLayer, annotationPanel, itemAnnotations[fd] || []);
+                        div.appendChild(img); div.appendChild(divName);
+                        div.appendChild(annotationLayer);
+                        div.appendChild(annotationPanel);
+
+                        const rating = itemRatings[fd] || 0;
+                        if (rating > 0) {
+                            const starDiv = document.createElement('div');
+                            starDiv.className = "star-display"; starDiv.innerText = "★".repeat(rating);
+                            div.appendChild(starDiv);
+                        }
+
+                        const hasScore = Object.prototype.hasOwnProperty.call(itemScores, fd);
+                        const score = hasScore ? Number(itemScores[fd]) : null;
+                        if (hasScore) {
+                            const scoreDiv = document.createElement('div');
+                            scoreDiv.className = `score-display ${score === 0 ? "score-zero" : ""}`;
+                            scoreDiv.innerText = `${score}/10 分`;
+                            div.appendChild(scoreDiv);
+                        }
+
+                        let badgeTitle = "";
+                        if (itemComments["_group"]) badgeTitle += `[组评论·${commentCategoryLabel(itemCommentCategories["_group"])}]: ${itemComments["_group"]}\n`;
+                        if (itemComments[fd]) badgeTitle += `[版本评论·${commentCategoryLabel(itemCommentCategories[fd])}]: ${itemComments[fd]}`;
+                        const annList = Array.isArray(itemAnnotations[fd]) ? itemAnnotations[fd] : [];
+                        if (annList.length > 0) {
+                            badgeTitle += `[锚点评论 ${annList.length} 条]\n`;
+                            annList.forEach((ann, idx) => {
+                                const ax = Math.round((Number(ann.x) || 0) * 100);
+                                const ay = Math.round((Number(ann.y) || 0) * 100);
+                                const text = formatAnnotationText(ann);
+                                badgeTitle += `#${idx + 1} [${annotationCategoryLabel(ann.category)}] (${ax}%,${ay}%): ${text}\n`;
+                            });
+                        }
+                        if (badgeTitle) {
+                            const cBadge = document.createElement('div'); cBadge.className = 'comment-badge'; cBadge.title = badgeTitle.trim(); cBadge.innerText = '💬';
+                            div.appendChild(cBadge);
+                        }
+                        const issueList = buildIssueList(itemComments, itemCommentCategories, itemAnnotations, fd);
+                        if (issueList.length > 0) {
+                            const issueBox = document.createElement("div");
+                            issueBox.className = "issue-list";
+                            issueList.forEach((text) => {
+                                const line = document.createElement("div");
+                                line.className = "issue-line";
+                                line.innerText = text;
+                                issueBox.appendChild(line);
+                            });
+                            div.appendChild(issueBox);
+                        }
+                        td.appendChild(div);
+                    } else { td.innerHTML += `<div style="color:#ccc; padding: 20px 0;">-</div>`; }
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterDataByMode(mode) {
+            const scopeData = getBaseScopeData();
+            if (mode === "SCORE_9") return scopeData.filter(item => hasAnyScore(item, 9, getSelectedFolder()));
+            if (mode === "SCORE_0") return scopeData.filter(item => hasAnyScore(item, 0, getSelectedFolder()));
+            if (mode === "HAS_ISSUE") return scopeData.filter(item => hasAnyIssue(item, getSelectedFolder()));
+            if (mode === "FAIL_REVIEW") return scopeData.filter(item => hasIssueCategory(item, "fail", getSelectedFolder()));
+            if (mode === "PASS_REVIEW") return scopeData.filter(item => hasIssueCategory(item, "pass", getSelectedFolder()));
+            if (mode === "RECORD_REVIEW") return scopeData.filter(item => hasIssueCategory(item, "record", getSelectedFolder()));
+            if (mode === "MISSING_IMAGE") return scopeData.filter(item => hasMissingImage(item, getSelectedFolder()));
+            if (mode === "UNSCORED") return scopeData.filter(item => hasUnscoredImage(item, getSelectedFolder()));
+            if (mode === "ISSUE_GROUP") return scopeData.filter(item => hasIssueKey(item, getSelectedIssueKey(), getSelectedFolder()));
+            return scopeData;
+        }
+
+        function getSelectedFolder() {
+            const select = document.getElementById("folderFilterSelect");
+            return select ? select.value : "ALL";
+        }
+
+        function getSelectedIssueKey() {
+            const select = document.getElementById("issueGroupSelect");
+            return select ? select.value : "";
+        }
+
+        function foldersInScope(selectedFolder) {
+            return selectedFolder && selectedFolder !== "ALL" ? [selectedFolder] : folders;
+        }
+
+        function getVisibleFolders() {
+            if (isGroupedVersionView()) {
+                const selectedKey = getSelectedContentVersionKey();
+                if (selectedKey !== "ALL_GROUPS") {
+                    const group = getContentVersionGroup(selectedKey);
+                    return group ? Array.from(group.folders || []) : [];
+                }
+                return Array.from(new Set(
+                    contentVersionGroups.flatMap(
+                        group => Array.from(group.folders || [])
+                    )
+                ));
+            }
+            return foldersInScope(getSelectedFolder());
+        }
+
+        function countMapValuesByFolders(mapByStem, item, visibleFolders) {
+            const values = mapByStem[item.stem] || {};
+            return visibleFolders.reduce((count, folder) => {
+                return count + (Object.prototype.hasOwnProperty.call(values, folder) ? 1 : 0);
+            }, 0);
+        }
+
+        function computeReportMetrics(scopeData = rawData, visibleFolders = folders) {
+            const selectedByStem = window.INJECTED_SELECTIONS || {};
+            let totalCells = 0;
+            let bestGroups = 0;
+            let issueGroups = 0;
+            let failGroups = 0;
+            let nonBlockingOnlyGroups = 0;
+            let missingCells = 0;
+            let scoredCells = 0;
+            let starredCells = 0;
+
+            scopeData.forEach((item) => {
+                const scopedFolders = expectedFoldersForItem(item)
+                    .filter(folder => visibleFolders.includes(folder));
+                totalCells += scopedFolders.length;
+                const selectedFolder = selectedByStem[item.stem];
+                const eligibleFolders = scopedFolders.filter(folder =>
+                    folder !== "原图" && item.files && item.files[folder]
+                );
+                if (eligibleFolders.length >= 2 && eligibleFolders.includes(selectedFolder)) {
+                    bestGroups += 1;
+                }
+                if (hasAnyIssue(item, getSelectedFolder())) issueGroups += 1;
+                const hasFail = hasIssueCategory(item, "fail", getSelectedFolder());
+                const hasPass = hasIssueCategory(item, "pass", getSelectedFolder());
+                if (hasFail) failGroups += 1;
+                else if (hasPass) nonBlockingOnlyGroups += 1;
+                scopedFolders.forEach((folder) => {
+                    if (!item.files[folder]) missingCells += 1;
+                });
+                scoredCells += countMapValuesByFolders(window.INJECTED_SCORES, item, scopedFolders);
+                starredCells += countMapValuesByFolders(window.INJECTED_RATINGS, item, scopedFolders);
+            });
+
+            return {
+                totalGroups: getBaseScopeData().length,
+                visibleGroups: scopeData.length,
+                bestGroups,
+                issueGroups,
+                failGroups,
+                nonBlockingOnlyGroups,
+                missingCells,
+                scoredCells,
+                starredCells,
+                totalCells,
+            };
+        }
+
+        function setMetricText(id, value) {
+            const node = document.getElementById(id);
+            if (node) node.innerText = String(value);
+        }
+
+        function describeMode(mode) {
+            const modeSelect = document.getElementById("filterSelect");
+            if (!modeSelect) return mode;
+            const selected = Array.from(modeSelect.options).find(option => option.value === mode);
+            return selected ? selected.text : mode;
+        }
+
+        function describeSelectedIssue() {
+            const issueSelect = document.getElementById("issueGroupSelect");
+            if (!issueSelect || !issueSelect.value) return "全部问题";
+            const selected = Array.from(issueSelect.options).find(option => option.value === issueSelect.value);
+            return selected ? selected.text : issueSelect.value;
+        }
+
+        function updateReportOverview(mode) {
+            const metrics = computeReportMetrics(currentFilteredData, currentVisibleFolders);
+            setMetricText("metricTotalGroups", metrics.totalGroups);
+            setMetricText("metricVisibleGroups", metrics.visibleGroups);
+            setMetricText("metricBestGroups", metrics.bestGroups);
+            setMetricText("metricIssueGroups", metrics.issueGroups);
+            setMetricText("metricFailGroups", metrics.failGroups);
+            setMetricText("metricMissingCells", metrics.missingCells);
+            setMetricText("metricScoredCells", metrics.scoredCells);
+            setMetricText("metricStarredCells", metrics.starredCells);
+            const conclusionMetrics = computeReportMetrics(
+                getBaseScopeData(),
+                currentVisibleFolders,
+            );
+            const conclusion = document.getElementById("reportConclusion");
+            if (conclusion) {
+                conclusion.classList.toggle("blocking", conclusionMetrics.failGroups > 0);
+                conclusion.innerText = conclusionMetrics.failGroups > 0
+                    ? `❌ 本轮验收完成，仍有 ${conclusionMetrics.failGroups} 组必须修改；另有 ${conclusionMetrics.nonBlockingOnlyGroups} 组仅有非阻塞记录。`
+                    : `✅ 本轮验收完成，无必须修改问题；有 ${conclusionMetrics.nonBlockingOnlyGroups} 组非阻塞记录（含仅记录和通过）。`;
+            }
+
+            let versionLabel = getSelectedFolder() === "ALL" ? "全部文件夹" : getSelectedFolder();
+            if (isGroupedVersionView()) {
+                const selectedKey = getSelectedContentVersionKey();
+                const group = getContentVersionGroup(selectedKey);
+                versionLabel = selectedKey === "ALL_GROUPS"
+                    ? "全部内容版本（组内统计）"
+                    : `内容版本：${group ? group.label : selectedKey}`;
+            }
+            const issueLabel = describeSelectedIssue();
+            const currentView = document.getElementById("reportCurrentViewText");
+            if (currentView) {
+                currentView.innerText = `${describeMode(mode)} · ${versionLabel} · ${issueLabel} · 第 ${currentPage}/${currentTotalPages} 页`;
+            }
+            renderReportMeta();
+            renderIssueOverview();
+            renderRatingOverview();
+            renderPairSummary();
+            renderBestOverview();
+            renderRepairList();
+        }
+
+        function computePairSummary(mapByStem, label, unit) {
+            const reviewFolders = currentVisibleFolders.filter(
+                folder => !isReviewProtectedFolderName(folder)
+            );
+            if (reviewFolders.length !== 2) return null;
+            const [left, right] = reviewFolders;
+            const pairs = [];
+            getBaseScopeData().forEach(item => {
+                const values = mapByStem[item.stem] || {};
+                if (
+                    !item.files
+                    || !item.files[left]
+                    || !item.files[right]
+                    || !Object.prototype.hasOwnProperty.call(values, left)
+                    || !Object.prototype.hasOwnProperty.call(values, right)
+                ) return;
+                const delta = Number(values[left]) - Number(values[right]);
+                if (Number.isFinite(delta)) pairs.push({ stem: item.stem, delta });
+            });
+            if (pairs.length === 0) return null;
+            const average = pairs.reduce((sum, row) => sum + row.delta, 0) / pairs.length;
+            const largest = pairs.reduce((best, row) => row.delta > best.delta ? row : best);
+            const smallest = pairs.reduce((best, row) => row.delta < best.delta ? row : best);
+            return `${label}配对：${left} 相对 ${right} 平均 ${average >= 0 ? "+" : ""}${average.toFixed(2)}${unit}`
+                + `（有效配对 ${pairs.length} 组）；差异最大 ${largest.stem} ${largest.delta >= 0 ? "+" : ""}${largest.delta.toFixed(2)}，`
+                + `反向最大 ${smallest.stem} ${smallest.delta >= 0 ? "+" : ""}${smallest.delta.toFixed(2)}。`;
+        }
+
+        function renderPairSummary() {
+            const container = document.getElementById("reportPairSummary");
+            if (!container) return;
+            const lines = [
+                computePairSummary(window.INJECTED_RATINGS || {}, "五星", " 星"),
+                computePairSummary(window.INJECTED_SCORES || {}, "0–10 分", " 分"),
+            ].filter(Boolean);
+            container.style.display = lines.length > 0 ? "" : "none";
+            container.innerText = lines.join("\n");
+        }
+
+        function isOrtVersionFolder(folder) {
+            return /(?:^|[-_\s])ORT(?:[-_\s]|$)/i.test(String(folder || ""));
+        }
+
+        function isExportVersionFolder(folder) {
+            return /(?:[-_\s]+导出)$/i.test(String(folder || ""));
+        }
+
+        function collectRatingStatistics(scopeData, visibleFolders) {
+            const rows = new Map((visibleFolders || []).map(folder => [
+                folder,
+                { folder, sum: 0, count: 0 },
+            ]));
+            (scopeData || []).forEach(item => {
+                const itemRatings = window.INJECTED_RATINGS[item.stem] || {};
+                const itemFiles = item.files || {};
+                rows.forEach((row, folder) => {
+                    if (!itemFiles[folder] || !Object.prototype.hasOwnProperty.call(itemRatings, folder)) return;
+                    const rating = Number(itemRatings[folder]);
+                    if (!Number.isFinite(rating)) return;
+                    row.sum += rating;
+                    row.count += 1;
+                });
+            });
+            return Array.from(rows.values()).map(row => ({
+                ...row,
+                average: row.count > 0 ? row.sum / row.count : 0,
+            }));
+        }
+
+        function renderRatingOverview() {
+            const container = document.getElementById("reportRatingOverview");
+            if (!container) return;
+            const scopeData = getBaseScopeData();
+            const visibleFolders = currentVisibleFolders.length ? currentVisibleFolders : folders;
+            const rows = collectRatingStatistics(scopeData, visibleFolders);
+            const ratedRows = rows.filter(row => row.count > 0);
+            container.style.display = ratedRows.length > 0 ? "" : "none";
+            if (ratedRows.length === 0) {
+                container.innerHTML = "";
+                return;
+            }
+
+            const byFolder = new Map(rows.map(row => [row.folder, row]));
+            const categories = [
+                { label: "ORT", matches: isOrtVersionFolder },
+                { label: "导出", matches: isExportVersionFolder },
+            ].map(category => {
+                const matched = ratedRows.filter(row => category.matches(row.folder));
+                const count = matched.reduce((sum, row) => sum + row.count, 0);
+                const sum = matched.reduce((total, row) => total + row.sum, 0);
+                return { ...category, count, average: count > 0 ? sum / count : 0 };
+            }).filter(category => category.count > 0);
+
+            container.innerHTML = "";
+            const head = document.createElement("div");
+            head.className = "rating-overview-head";
+            const title = document.createElement("div");
+            title.className = "rating-overview-title";
+            title.innerText = "⭐ 星标平均";
+            const subtitle = document.createElement("div");
+            subtitle.className = "rating-overview-subtitle";
+            subtitle.innerText = "仅统计有图片且已星标的项目";
+            head.append(title, subtitle);
+            container.appendChild(head);
+
+            if (categories.length > 0) {
+                const summaryGrid = document.createElement("div");
+                summaryGrid.className = "rating-summary-grid";
+                categories.forEach(category => {
+                    const card = document.createElement("div");
+                    card.className = "rating-summary-card";
+                    const label = document.createElement("div");
+                    label.className = "rating-summary-label";
+                    label.innerText = `${category.label} 总平均`;
+                    const value = document.createElement("div");
+                    value.className = "rating-summary-value";
+                    value.innerText = `${category.average.toFixed(2)} 星`;
+                    const meta = document.createElement("div");
+                    meta.className = "rating-summary-meta";
+                    meta.innerText = `已评 ${category.count} 张`;
+                    card.append(label, value, meta);
+                    summaryGrid.appendChild(card);
+                });
+                container.appendChild(summaryGrid);
+            }
+
+            const visibleSet = new Set(visibleFolders);
+            const scopedGroups = contentVersionGroups
+                .map(group => ({
+                    label: String(group.label || group.key || "未命名内容版本"),
+                    folders: Array.from(group.folders || []).filter(folder => visibleSet.has(folder)),
+                }))
+                .filter(group => group.folders.some(folder => (byFolder.get(folder) || {}).count > 0));
+            if (scopedGroups.length === 0) {
+                scopedGroups.push({ label: "实际版本", folders: ratedRows.map(row => row.folder) });
+            }
+            const groupGrid = document.createElement("div");
+            groupGrid.className = "rating-version-groups";
+            scopedGroups.forEach(group => {
+                const groupCard = document.createElement("div");
+                groupCard.className = "rating-version-group";
+                const groupTitle = document.createElement("div");
+                groupTitle.className = "rating-version-group-title";
+                groupTitle.innerText = group.label;
+                groupCard.appendChild(groupTitle);
+                group.folders.forEach(folder => {
+                    const row = byFolder.get(folder);
+                    if (!row || row.count <= 0) return;
+                    const line = document.createElement("div");
+                    line.className = "rating-version-line";
+                    line.innerText = `${folder}：${row.average.toFixed(2)} 星（已评 ${row.count} 张）`;
+                    groupCard.appendChild(line);
+                });
+                groupGrid.appendChild(groupCard);
+            });
+            container.appendChild(groupGrid);
+        }
+
+        function formatMetaDate(value) {
+            if (!value) return "";
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return String(value);
+            return date.toLocaleString("zh-CN", { hour12: false });
+        }
+
+        function renderReportMeta() {
+            const container = document.getElementById("reportMetaPanel");
+            if (!container) return;
+            container.innerHTML = "";
+            const meta = window.INJECTED_REPORT_META || {};
+            const currentMetrics = computeReportMetrics(
+                currentFilteredData,
+                currentVisibleFolders,
+            );
+            const chips = [
+                ["生成时间", formatMetaDate(meta.generated_at)],
+                ["内部版本", meta.internal_version || meta.public_version || ""],
+                ["分支", meta.branch || ""],
+                ["提交", meta.commit || ""],
+                ["匹配规则", meta.smart_match_ruleset || ""],
+                ["当前缺图", String(currentMetrics.missingCells)],
+                ["RAW 图像", meta.raw_rendering || ""],
+            ].filter((entry) => entry[1]);
+            chips.forEach(([label, value]) => {
+                const chip = document.createElement("span");
+                chip.className = "report-meta-chip";
+                chip.innerText = `${label}：${value}`;
+                container.appendChild(chip);
+            });
+        }
+
+        function renderIssueOverview() {
+            const container = document.getElementById("reportIssueOverview");
+            if (!container) return;
+            container.innerHTML = "";
+            const title = document.createElement("div");
+            title.className = "issue-overview-title";
+            title.innerText = "问题聚合";
+            container.appendChild(title);
+
+            const entries = buildIssueAggregation(getSelectedFolder()).slice(0, 6);
+            if (entries.length === 0) {
+                const empty = document.createElement("span");
+                empty.className = "issue-empty";
+                empty.innerText = "当前范围内没有问题标记";
+                container.appendChild(empty);
+                return;
+            }
+
+            entries.forEach((entry) => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "issue-chip";
+                chip.innerText = `${entry.text} (${entry.count}组 · ${issueOutcomeCountLabel(entry)})`;
+                chip.onclick = () => {
+                    const issueSelect = document.getElementById("issueGroupSelect");
+                    const modeSelect = document.getElementById("filterSelect");
+                    if (issueSelect) issueSelect.value = entry.key;
+                    if (modeSelect) modeSelect.value = "ISSUE_GROUP";
+                    currentPage = 1;
+                    render();
+                    window.scrollTo(0, 0);
+                };
+                container.appendChild(chip);
+            });
+        }
+
+        function maskRoleFromStem(stem) {
+            const text = String(stem || "");
+            if (!text.includes("/")) return "";
+            return text.split("/").pop().trim();
+        }
+
+        function isReviewProtectedFolderName(folder) {
+            return String(folder || "") === "原图";
+        }
+
+        function computeBestStats(scopeData = rawData, visibleFolders = folders) {
+            const selectedByStem = window.INJECTED_SELECTIONS || {};
+            const reviewFolders = visibleFolders.filter(
+                folder => !isReviewProtectedFolderName(folder)
+            );
+            const byFolder = reviewFolders.map(folder => ({
+                folder,
+                count: 0,
+                effectiveComparisonCount: 0,
+                bestRate: 0,
+            }));
+            const folderMap = new Map(byFolder.map(row => [row.folder, row]));
+            const roleMap = new Map();
+            let selectedCount = 0;
+            let comparableCount = 0;
+
+            scopeData.forEach((item) => {
+                const selectedFolder = selectedByStem[item.stem];
+                const eligibleFolders = visibleFolders.filter(folder =>
+                    !isReviewProtectedFolderName(folder)
+                    && item.files
+                    && item.files[folder]
+                );
+                const isComparable = eligibleFolders.length >= 2;
+                const role = maskRoleFromStem(item.stem);
+                let roleRow = null;
+                if (role) {
+                    if (!roleMap.has(role)) {
+                        roleMap.set(role, {
+                            role,
+                            total: 0,
+                            selected: 0,
+                            unselected: 0,
+                            byFolder: new Map(reviewFolders.map(folder => [folder, 0])),
+                        });
+                    }
+                    roleRow = roleMap.get(role);
+                    roleRow.total += 1;
+                }
+                if (isComparable) comparableCount += 1;
+                if (isComparable && eligibleFolders.includes(selectedFolder)) {
+                    selectedCount += 1;
+                    folderMap.get(selectedFolder).count += 1;
+                    eligibleFolders.forEach(folder => {
+                        folderMap.get(folder).effectiveComparisonCount += 1;
+                    });
+                    if (roleRow) {
+                        roleRow.selected += 1;
+                        roleRow.byFolder.set(selectedFolder, (roleRow.byFolder.get(selectedFolder) || 0) + 1);
+                    }
+                } else if (isComparable && roleRow) {
+                    roleRow.unselected += 1;
+                }
+            });
+            byFolder.forEach(row => {
+                row.bestRate = row.effectiveComparisonCount > 0
+                    ? row.count / row.effectiveComparisonCount * 100
+                    : 0;
+            });
+
+            return {
+                totalGroups: scopeData.length,
+                comparableCount,
+                effectiveComparisonCount: selectedCount,
+                selectedCount,
+                unselectedCount: Math.max(0, comparableCount - selectedCount),
+                byFolder,
+                byRole: Array.from(roleMap.values()).map(row => ({
+                    role: row.role,
+                    total: row.total,
+                    selected: row.selected,
+                    unselected: row.unselected,
+                    byFolder: Array.from(row.byFolder.entries()).map(([folder, count]) => ({ folder, count })),
+                })),
+            };
+        }
+
+        function renderBestOverview() {
+            const container = document.getElementById("reportBestOverview");
+            if (!container) return;
+            const stats = computeBestStats(currentFilteredData, currentVisibleFolders);
+            container.innerHTML = "";
+            container.style.display = stats.effectiveComparisonCount > 0
+                ? ""
+                : "none";
+            if (stats.effectiveComparisonCount <= 0) return;
+
+            const head = document.createElement("div");
+            head.className = "best-overview-head";
+            const title = document.createElement("div");
+            title.className = "best-overview-title";
+            title.innerText = "最佳统计";
+            const subtitle = document.createElement("div");
+            subtitle.className = "best-overview-subtitle";
+            subtitle.innerText = `有效比较 ${stats.effectiveComparisonCount}/${stats.comparableCount} 组；未选择最佳的组不进入胜率分母`;
+            head.appendChild(title);
+            head.appendChild(subtitle);
+            container.appendChild(head);
+
+            const grid = document.createElement("div");
+            grid.className = "best-stat-grid";
+            const rows = [
+                { label: "有效比较", value: stats.effectiveComparisonCount, total: stats.comparableCount },
+                { label: "未选最佳", value: stats.unselectedCount, total: stats.comparableCount },
+                ...stats.byFolder,
+            ];
+            rows.forEach((row) => {
+                const card = document.createElement("article");
+                card.className = "best-stat-card";
+                const label = document.createElement("div");
+                label.className = "best-stat-label";
+                label.innerText = row.folder || row.label;
+                const value = document.createElement("div");
+                value.className = "best-stat-value";
+                value.innerText = row.folder
+                    ? `${row.count} / ${row.effectiveComparisonCount}（${row.bestRate.toFixed(1)}%）`
+                    : String(row.value ?? 0);
+                const total = Math.max(
+                    1,
+                    row.effectiveComparisonCount
+                        || row.total
+                        || stats.comparableCount
+                        || 1,
+                );
+                const count = Number(row.count ?? row.value ?? 0);
+                const bar = document.createElement("div");
+                bar.className = "best-stat-bar";
+                const fill = document.createElement("div");
+                fill.className = "best-stat-bar-fill";
+                fill.style.width = `${Math.max(0, Math.min(100, (count / total) * 100))}%`;
+                bar.appendChild(fill);
+                card.appendChild(label);
+                card.appendChild(value);
+                card.appendChild(bar);
+                grid.appendChild(card);
+            });
+            container.appendChild(grid);
+
+            if (stats.byRole.length === 0) return;
+            const roleList = document.createElement("div");
+            roleList.className = "best-role-list";
+            stats.byRole.forEach((roleRow) => {
+                const card = document.createElement("article");
+                card.className = "best-role-card";
+                const titleNode = document.createElement("div");
+                titleNode.className = "best-role-title";
+                titleNode.innerText = roleRow.role;
+                card.appendChild(titleNode);
+                const distribution = roleRow.byFolder
+                    .map(row => `${row.folder}: ${row.count}`)
+                    .join(" / ");
+                const line = document.createElement("div");
+                line.className = "best-role-line";
+                line.innerText = `${distribution}${roleRow.unselected ? ` / 未选: ${roleRow.unselected}` : ""}`;
+                card.appendChild(line);
+                roleList.appendChild(card);
+            });
+            container.appendChild(roleList);
+        }
+
+        function renderRepairList() {
+            const container = document.getElementById("repairList");
+            if (!container) return;
+            container.innerHTML = "";
+            const entries = buildRepairEntries(currentFilteredData, currentVisibleFolders).slice(0, 8);
+            container.style.display = entries.length > 0 ? "" : "none";
+            if (entries.length === 0) return;
+            const head = document.createElement("div");
+            head.className = "repair-list-head";
+            const title = document.createElement("div");
+            title.className = "repair-list-title";
+            title.innerText = "必须修改问题";
+            const subtitle = document.createElement("div");
+            subtitle.className = "repair-list-subtitle";
+            subtitle.innerText = `当前范围 ${entries.length} 类高优先问题`;
+            head.appendChild(title);
+            head.appendChild(subtitle);
+            container.appendChild(head);
+
+            const grid = document.createElement("div");
+            grid.className = "repair-list-grid";
+            entries.forEach((entry) => {
+                const card = document.createElement("article");
+                card.className = "repair-card";
+                const cardTitle = document.createElement("div");
+                cardTitle.className = "repair-card-title";
+                cardTitle.innerText = entry.title;
+                const meta = document.createElement("div");
+                meta.className = "repair-card-meta";
+                meta.innerText = entry.meta;
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "repair-card-action";
+                button.innerText = "查看相关项";
+                button.onclick = () => applyRepairEntry(entry);
+                card.appendChild(cardTitle);
+                card.appendChild(meta);
+                card.appendChild(button);
+                grid.appendChild(card);
+            });
+            container.appendChild(grid);
+        }
+
+        function buildRepairEntries(scopeData = rawData, visibleFolders = folders) {
+            const issueEntries = buildIssueAggregation(getSelectedFolder(), scopeData)
+                .filter(entry => entry.failCount > 0)
+                .map((entry) => ({
+                kind: "issue",
+                key: entry.key,
+                title: entry.text,
+                meta: `必须修改 · ${entry.failCount} 组`,
+                count: entry.failCount,
+            }));
+            return issueEntries.sort(
+                (a, b) =>
+                    b.count - a.count
+                    || a.title.localeCompare(b.title, "zh-Hans-CN")
+            );
+        }
+
+        function applyRepairEntry(entry) {
+            const modeSelect = document.getElementById("filterSelect");
+            const issueSelect = document.getElementById("issueGroupSelect");
+            if (entry.kind === "issue") {
+                if (issueSelect) issueSelect.value = entry.key;
+                if (modeSelect) modeSelect.value = "ISSUE_GROUP";
+                currentPage = 1;
+                render();
+                window.scrollTo(0, 0);
+                return;
+            }
+            if (modeSelect) modeSelect.value = "ALL";
+            if (issueSelect) issueSelect.value = "";
+            currentPage = 1;
+            render();
+            const rowIndex = currentFilteredData.findIndex(item => item.stem === entry.stem);
+            if (rowIndex >= 0) {
+                currentPage = Math.floor(rowIndex / PAGE_SIZE) + 1;
+                render();
+                const table = document.getElementById("mainTable");
+                if (table) table.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
+        function renderTableHeader(visibleFolders) {
+            const tr = document.getElementById("tableHeader");
+            const groupHeader = document.getElementById("contentVersionHeader");
+            tr.innerHTML = "";
+            if (groupHeader) {
+                groupHeader.innerHTML = "";
+                groupHeader.style.display = isGroupedVersionView() ? "" : "none";
+                if (isGroupedVersionView()) {
+                    contentVersionGroups.forEach(group => {
+                        const groupFolders = (group.folders || [])
+                            .filter(folder => visibleFolders.includes(folder));
+                        if (groupFolders.length === 0) return;
+                        const th = document.createElement("th");
+                        th.colSpan = groupFolders.length;
+                        th.innerText = String(group.label || group.key);
+                        groupHeader.appendChild(th);
+                    });
+                }
+            }
+            visibleFolders.forEach(f => {
+                const th = document.createElement("th");
+                th.innerText = f;
+                tr.appendChild(th);
+            });
+            renderFloatingColumnHeader(visibleFolders);
+        }
+
+        function scopeFoldersForItem(item, selectedFolder) {
+            if (isGroupedVersionView()) {
+                return expectedFoldersForItem(item);
+            }
+            return foldersInScope(selectedFolder);
+        }
+
+        function hasAnyScore(item, targetScore, selectedFolder) {
+            const itemScores = window.INJECTED_SCORES[item.stem] || {};
+            return scopeFoldersForItem(item, selectedFolder).some(fd => Object.prototype.hasOwnProperty.call(itemScores, fd) && Number(itemScores[fd]) === targetScore);
+        }
+
+        function hasMissingImage(item, selectedFolder) {
+            return scopeFoldersForItem(item, selectedFolder).some(fd => !(item.files && item.files[fd]));
+        }
+
+        function hasUnscoredImage(item, selectedFolder) {
+            const itemScores = window.INJECTED_SCORES[item.stem] || {};
+            return scopeFoldersForItem(item, selectedFolder).some(fd => item.files && item.files[fd] && !Object.prototype.hasOwnProperty.call(itemScores, fd));
+        }
+
+        function hasAnyIssue(item, selectedFolder) {
+            return collectIssueEntriesInScope(item, selectedFolder).length > 0;
+        }
+
+        function hasIssueCategory(item, category, selectedFolder) {
+            const expected = normalizeReviewOutcome(category);
+            return collectIssueEntriesInScope(item, selectedFolder).some(entry => {
+                if (expected === "pass") return entry.category === "pass" || entry.category === "record";
+                return entry.category === expected;
+            });
+        }
+
+        function hasIssueKey(item, issueKey, selectedFolder) {
+            if (!issueKey) return hasAnyIssue(item, selectedFolder);
+            return collectIssueEntriesInScope(item, selectedFolder).some(entry => entry.key === issueKey);
+        }
+
+        function isFilterHit(mode, item, folder) {
+            const selectedFolder = getSelectedFolder();
+            if (selectedFolder !== "ALL" && folder !== selectedFolder) return false;
+            const itemScores = window.INJECTED_SCORES[item.stem] || {};
+            if (mode === "SCORE_9") return Object.prototype.hasOwnProperty.call(itemScores, folder) && Number(itemScores[folder]) === 9;
+            if (mode === "SCORE_0") return Object.prototype.hasOwnProperty.call(itemScores, folder) && Number(itemScores[folder]) === 0;
+            if (mode === "HAS_ISSUE") return collectIssueEntries(item, folder).length > 0;
+            if (mode === "FAIL_REVIEW") return collectIssueEntries(item, folder).some(entry => entry.category === "fail");
+            if (mode === "PASS_REVIEW") return collectIssueEntries(item, folder).some(entry => entry.category === "pass" || entry.category === "record");
+            if (mode === "RECORD_REVIEW") return collectIssueEntries(item, folder).some(entry => entry.category === "record");
+            if (mode === "MISSING_IMAGE") return !(item.files && item.files[folder]);
+            if (mode === "UNSCORED") return item.files && item.files[folder] && !Object.prototype.hasOwnProperty.call(itemScores, folder);
+            if (mode === "ISSUE_GROUP") return hasIssueKey(item, getSelectedIssueKey(), folder);
+            return false;
+        }
+
+        function normalizeIssueText(text) {
+            return String(text || "")
+                .replace(/^#\d+\s*/, "")
+                .replace(/^(组问题|标记问题|单图问题)[:：]\s*/, "")
+                .replace(/[，。；;,.!！?？、\s]+/g, "")
+                .toLowerCase();
+        }
+
+        function classifyIssueText(text) {
+            const keyword = findMatchingIssueKeyword(text);
+            if (keyword && keyword.category) return normalizeReviewOutcome(keyword.category);
+            const value = String(text || "").toLowerCase();
+            if (/可接受|本次可接受|可保留|接受|acceptable|通过/.test(value)) return "pass";
+            return "fail";
+        }
+
+        function findMatchingIssueKeyword(text) {
+            const key = normalizeIssueText(text);
+            if (!key) return null;
+            return issueKeywords.find((keyword) => {
+                const keywordText = normalizeIssueText(keyword.text);
+                if (keywordText && (keywordText === key || key.includes(keywordText) || keywordText.includes(key))) return true;
+                const aliases = Array.isArray(keyword.aliases) ? keyword.aliases : [];
+                return aliases.some(alias => {
+                    const aliasText = normalizeIssueText(alias);
+                    return aliasText && (aliasText === key || key.includes(aliasText) || aliasText.includes(key));
+                });
+            }) || null;
+        }
+
+        function annotationKeywords(ann) {
+            return Array.isArray(ann && ann.keywords)
+                ? ann.keywords.map(item => String(item || "").trim()).filter(Boolean)
+                : [];
+        }
+
+        function normalizeReviewOutcome(category, defaultValue = "fail") {
+            const value = String(category || "").toLowerCase();
+            if (value === "pass" || value === "record" || value === "fail") return value;
+            if (value === "accept") return "pass";
+            if (value === "must" || value === "normal") return "fail";
+            return ["pass", "record", "fail"].includes(defaultValue) ? defaultValue : "fail";
+        }
+
+        function commentCategoryLabel(category) {
+            const normalized = normalizeReviewOutcome(category);
+            if (normalized === "record") return "📝 仅记录";
+            return normalized === "pass" ? "✅ 不阻塞" : "❌ 必须修改";
+        }
+
+        function normalizeAnnotationOutcome(category) {
+            return normalizeReviewOutcome(category, "fail");
+        }
+
+        function annotationCategoryLabel(category) {
+            const normalized = normalizeAnnotationOutcome(category);
+            if (normalized === "record") return "📝 仅记录";
+            return normalized === "pass" ? "✅ 通过" : "❌ 不通过";
+        }
+
+        function issueOutcomeCountLabel(entry) {
+            const parts = [];
+            if (entry.failCount) parts.push(`❌${entry.failCount}`);
+            if (entry.passCount) parts.push(`✅${entry.passCount}`);
+            if (entry.recordCount) parts.push(`📝${entry.recordCount}`);
+            return parts.join(" / ") || "0";
+        }
+
+        function formatAnnotationText(ann) {
+            const keywords = annotationKeywords(ann);
+            const text = String((ann && ann.text) || "").trim();
+            const tagText = keywords.length > 0 ? `标签：${keywords.join("、")}` : "";
+            if (tagText && text) return `${tagText}\n描述：${text}`;
+            return tagText || text;
+        }
+
+        function collectIssueEntries(item, folder, options = {}) {
+            const itemComments = window.INJECTED_COMMENTS[item.stem] || {};
+            const itemCommentCategories = window.INJECTED_COMMENT_CATEGORIES[item.stem] || {};
+            const itemAnnotations = window.INJECTED_ANNOTATIONS[item.stem] || {};
+            const entries = [];
+            const includeGroup = options.includeGroup !== false;
+            const pushEntry = (text, source, scope, category = "normal", defaultOutcome = "fail") => {
+                const cleanText = String(text || "").trim();
+                const key = normalizeIssueText(cleanText);
+                if (!key) return;
+                entries.push({ text: cleanText, key, source, scope, category: normalizeReviewOutcome(category, defaultOutcome) });
+            };
+            if (includeGroup) pushEntry(itemComments["_group"], "group", "_group", itemCommentCategories["_group"]);
+            pushEntry(itemComments[folder], "folder", folder, itemCommentCategories[folder]);
+            const annList = Array.isArray(itemAnnotations[folder]) ? itemAnnotations[folder] : [];
+            annList.forEach((ann) => {
+                const keywords = annotationKeywords(ann);
+                if (keywords.length > 0) {
+                    keywords.forEach((keyword) => pushEntry(keyword, "annotation_keyword", folder, ann.category, "fail"));
+                    return;
+                }
+                pushEntry(ann.text, "annotation", folder, ann.category, "fail");
+            });
+            return dedupeIssueEntries(entries);
+        }
+
+        function dedupeIssueEntries(entries) {
+            const seen = new Set();
+            const result = [];
+            entries.forEach((entry) => {
+                const uniqueKey = `${entry.scope || ""}|${entry.category}|${entry.key}`;
+                if (seen.has(uniqueKey)) return;
+                seen.add(uniqueKey);
+                result.push(entry);
+            });
+            return result;
+        }
+
+        function collectIssueEntriesInScope(item, selectedFolder) {
+            if (!isGroupedVersionView() && selectedFolder && selectedFolder !== "ALL") {
+                return collectIssueEntries(item, selectedFolder);
+            }
+            const entries = [];
+            scopeFoldersForItem(item, selectedFolder).forEach((folder, index) => {
+                entries.push(...collectIssueEntries(item, folder, { includeGroup: index === 0 }));
+            });
+            return dedupeIssueEntries(entries);
+        }
+
+        function buildIssueAggregation(selectedFolder = "ALL", sourceData = null) {
+            const normalizedSourceData = Array.isArray(sourceData)
+                ? sourceData
+                : getBaseScopeData();
+            const issueMap = new Map();
+            normalizedSourceData.forEach((item) => {
+                collectIssueEntriesInScope(item, selectedFolder).forEach((entry) => {
+                    if (!issueMap.has(entry.key)) {
+                        issueMap.set(entry.key, {
+                            key: entry.key,
+                            text: entry.text,
+                            stems: new Set(),
+                            failStems: new Set(),
+                            passStems: new Set(),
+                            recordStems: new Set(),
+                            occurrenceCount: 0,
+                        });
+                    }
+                    const aggregate = issueMap.get(entry.key);
+                    aggregate.stems.add(item.stem);
+                    aggregate.occurrenceCount += 1;
+                    if (entry.category === "fail") aggregate.failStems.add(item.stem);
+                    if (entry.category === "pass") aggregate.passStems.add(item.stem);
+                    if (entry.category === "record") aggregate.recordStems.add(item.stem);
+                });
+            });
+            return Array.from(issueMap.values())
+                .map(entry => ({
+                    key: entry.key,
+                    text: entry.text,
+                    count: entry.stems.size,
+                    failCount: entry.failStems.size,
+                    passCount: entry.passStems.size,
+                    recordCount: entry.recordStems.size,
+                    occurrenceCount: entry.occurrenceCount,
+                }))
+                .sort((a, b) => b.count - a.count || a.text.localeCompare(b.text, "zh-Hans-CN"));
+        }
+
+        function buildIssueList(itemComments, itemCommentCategories, itemAnnotations, folder) {
+            const result = [];
+            const groupText = String(itemComments["_group"] || "").trim();
+            const folderText = String(itemComments[folder] || "").trim();
+            if (groupText) result.push(`组评论 [${commentCategoryLabel(itemCommentCategories["_group"])}]：${groupText}`);
+            if (folderText) result.push(`版本评论 [${commentCategoryLabel(itemCommentCategories[folder])}]：${folderText}`);
+            const annList = Array.isArray(itemAnnotations[folder]) ? itemAnnotations[folder] : [];
+            annList.forEach((ann, idx) => {
+                const text = formatAnnotationText(ann);
+                if (text) result.push(`#${idx + 1} [${annotationCategoryLabel(ann.category)}] ${text}`);
+            });
+            return result;
+        }
+
+        function changePage(delta) {
+            const nextPage = currentPage + delta;
+            if (nextPage < 1 || nextPage > currentTotalPages) return;
+            currentPage = nextPage;
+            closeLightbox();
+            render();
+            window.scrollTo(0, 0);
+        }
+
+        function renderInlineAnnotations(layer, panel, annotations) {
+            layer.innerHTML = "";
+            if (!Array.isArray(annotations) || annotations.length === 0) return;
+            annotations.forEach((ann, idx) => {
+                const x = Math.max(0, Math.min(1, Number(ann.x) || 0));
+                const y = Math.max(0, Math.min(1, Number(ann.y) || 0));
+                const dot = document.createElement("div");
+                dot.className = "annotation-dot";
+                dot.style.left = `${x * 100}%`;
+                dot.style.top = `${y * 100}%`;
+                dot.textContent = String(idx + 1);
+                dot.title = "点击查看锚点评论";
+                dot.onclick = (event) => {
+                    event.stopPropagation();
+                    const ax = Math.round(x * 100);
+                    const ay = Math.round(y * 100);
+                    panel.textContent = `#${idx + 1} [${annotationCategoryLabel(ann.category)}] (${ax}%,${ay}%)\n${formatAnnotationText(ann)}`;
+                    panel.classList.add("show");
+                };
+                layer.appendChild(dot);
+            });
+            layer.onclick = (event) => {
+                if (event.target === layer) panel.classList.remove("show");
+            };
+        }
+
+        function findAvailableInRow(row, startCol, step) {
+            if (row < 0 || row >= currentRenderData.length) return null;
+            const item = currentRenderData[row];
+            const visibleFolders = currentVisibleFolders.length ? currentVisibleFolders : folders;
+            if (step === 0) {
+                if (startCol < 0 || startCol >= visibleFolders.length) return null;
+                const fd0 = visibleFolders[startCol];
+                if (item.files && item.files[fd0]) return { row, col: startCol };
+                return null;
+            }
+            let col = startCol;
+            while (col >= 0 && col < visibleFolders.length) {
+                const fd = visibleFolders[col];
+                if (item.files && item.files[fd]) return { row, col };
+                col += step;
+            }
+            return null;
+        }
+
+        function openLightbox(row, col) {
+            const hit = findAvailableInRow(row, col, 1) || findAvailableInRow(row, col, -1);
+            if (!hit) return;
+            lightboxRow = hit.row;
+            lightboxCol = hit.col;
+            updateLightbox();
+            document.getElementById("lightbox").classList.add("show");
+        }
+
+        function closeLightbox(event) {
+            if (event) event.stopPropagation();
+            document.getElementById("lightbox").classList.remove("show");
+            document.getElementById("lightboxAnnotationLayer").innerHTML = "";
+            document.getElementById("lightboxAnnotationPanel").classList.remove("show");
+            lightboxRow = -1;
+            lightboxCol = -1;
+        }
+
+        function onLightboxBackdropClick(event) {
+            if (event.target && event.target.id === "lightbox") closeLightbox();
+        }
+
+        function updateLightbox() {
+            if (lightboxRow < 0 || lightboxCol < 0) return;
+            const item = currentRenderData[lightboxRow];
+            if (!item) return;
+            const visibleFolders = currentVisibleFolders.length ? currentVisibleFolders : folders;
+            const fd = visibleFolders[lightboxCol];
+            const path = item.files ? item.files[fd] : "";
+            if (!path) return;
+            const img = document.getElementById("lightboxImage");
+            img.src = path;
+            img.alt = `${fd}：${reportFileName(item, fd, path)}`;
+            img.onload = () => renderLightboxAnnotations(item, fd);
+            const info = document.getElementById("lightboxInfo");
+            info.innerText = buildLightboxInfo(item, fd, path);
+            renderLightboxAnnotations(item, fd);
+        }
+
+        function reportFileName(item, folder, path) {
+            const original = item.file_names && item.file_names[folder];
+            if (original) return original;
+            // Older reports carry raw paths rather than encoded URLs.
+            return path.split('/').pop();
+        }
+
+        function buildLightboxInfo(item, folder, path) {
+            const itemComments = window.INJECTED_COMMENTS[item.stem] || {};
+            const itemCommentCategories = window.INJECTED_COMMENT_CATEGORIES[item.stem] || {};
+            const annMap = window.INJECTED_ANNOTATIONS[item.stem] || {};
+            const annotations = Array.isArray(annMap[folder]) ? annMap[folder] : [];
+            const visibleFolders = currentVisibleFolders.length ? currentVisibleFolders : folders;
+            const lines = [
+                `${lightboxRow + 1}/${currentRenderData.length} 组 · 图片 ${lightboxCol + 1}/${visibleFolders.length} · ${folder} · ${reportFileName(item, folder, path)}`,
+                "← / → 组内循环 · 1–4 按当前列编号切换 · ↑ / ↓ 切换组 · Esc 关闭"
+            ];
+            if (itemComments["_group"]) lines.push(`组评论：［${commentCategoryLabel(itemCommentCategories["_group"])}］${itemComments["_group"]}`);
+            if (itemComments[folder]) lines.push(`版本评论：［${commentCategoryLabel(itemCommentCategories[folder])}］${itemComments[folder]}`);
+            if (annotations.length > 0) {
+                lines.push(`锚点评论：${annotations.map((ann, idx) => `#${idx + 1}［${annotationCategoryLabel(ann.category)}］${formatAnnotationText(ann).replace(/\s+/g, " ")}`).join("；")}`);
+            }
+            return lines.join("\n");
+        }
+
+        function renderLightboxAnnotations(item, folder) {
+            const annMap = window.INJECTED_ANNOTATIONS[item.stem] || {};
+            const annotations = Array.isArray(annMap[folder]) ? annMap[folder] : [];
+            const layer = document.getElementById("lightboxAnnotationLayer");
+            const panel = document.getElementById("lightboxAnnotationPanel");
+            layer.innerHTML = "";
+            panel.classList.remove("show");
+            if (annotations.length === 0) return;
+
+            const img = document.getElementById("lightboxImage");
+            const rect = img.getBoundingClientRect();
+            const layerRect = layer.getBoundingClientRect();
+            const offsetX = rect.left - layerRect.left;
+            const offsetY = rect.top - layerRect.top;
+
+            annotations.forEach((ann, idx) => {
+                const x = Math.max(0, Math.min(1, Number(ann.x) || 0));
+                const y = Math.max(0, Math.min(1, Number(ann.y) || 0));
+                const dot = document.createElement("div");
+                dot.className = "lightbox-annotation-dot";
+                dot.style.left = `${offsetX + rect.width * x}px`;
+                dot.style.top = `${offsetY + rect.height * y}px`;
+                dot.textContent = String(idx + 1);
+                dot.onclick = (event) => {
+                    event.stopPropagation();
+                    const ax = Math.round(x * 100);
+                    const ay = Math.round(y * 100);
+                    panel.textContent = `#${idx + 1} [${annotationCategoryLabel(ann.category)}] (${ax}%,${ay}%)\n${formatAnnotationText(ann)}`;
+                    panel.classList.add("show");
+                };
+                layer.appendChild(dot);
+            });
+        }
+
+        function moveLightbox(rowDelta, colDelta, event) {
+            if (event) event.stopPropagation();
+            if (lightboxRow < 0 || lightboxCol < 0) return;
+
+            const targetRow = lightboxRow + rowDelta;
+
+            if (rowDelta !== 0) {
+                if (targetRow < 0 || targetRow >= currentRenderData.length) return;
+                const sameCol = findAvailableInRow(targetRow, lightboxCol, 0);
+                if (sameCol) {
+                    lightboxRow = sameCol.row;
+                    lightboxCol = sameCol.col;
+                    updateLightbox();
+                    return;
+                }
+                const nearest = findAvailableInRow(targetRow, lightboxCol, 1) || findAvailableInRow(targetRow, lightboxCol, -1);
+                if (nearest) {
+                    lightboxRow = nearest.row;
+                    lightboxCol = nearest.col;
+                    updateLightbox();
+                }
+                return;
+            }
+
+            if (colDelta === 0) return;
+            const visibleFolders = currentVisibleFolders.length ? currentVisibleFolders : folders;
+            const step = colDelta > 0 ? 1 : -1;
+            for (let offset = 1; offset < visibleFolders.length; offset++) {
+                const targetCol = (lightboxCol + step * offset + visibleFolders.length) % visibleFolders.length;
+                const hit = findAvailableInRow(lightboxRow, targetCol, 0);
+                if (hit) {
+                    lightboxCol = hit.col;
+                    updateLightbox();
+                    return;
+                }
+            }
+        }
+
+        document.addEventListener("keydown", (event) => {
+            const box = document.getElementById("lightbox");
+            if (!box.classList.contains("show")) return;
+            if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+            if (event.key === "Escape") {
+                closeLightbox();
+                return;
+            }
+            if (/^[1-4]$/.test(event.key)) {
+                event.preventDefault();
+                const hit = findAvailableInRow(lightboxRow, Number(event.key) - 1, 0);
+                if (hit && hit.col !== lightboxCol) {
+                    lightboxCol = hit.col;
+                    updateLightbox();
+                }
+                return;
+            }
+            if (event.key === "ArrowLeft") { event.preventDefault(); moveLightbox(0, -1); return; }
+            if (event.key === "ArrowRight") { event.preventDefault(); moveLightbox(0, 1); return; }
+            if (event.key === "ArrowUp") { event.preventDefault(); moveLightbox(-1, 0); return; }
+            if (event.key === "ArrowDown") { event.preventDefault(); moveLightbox(1, 0); return; }
+        });
+
+        window.addEventListener("resize", () => {
+            const box = document.getElementById("lightbox");
+            if (box.classList.contains("show")) {
+                updateLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
