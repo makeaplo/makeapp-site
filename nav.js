@@ -91,9 +91,12 @@
   }
 
   /* ---------- 首页分区滚动高亮 ---------- */
-  if (isHome && 'IntersectionObserver' in window) {
+  if (isHome) {
     var sectionIds = ['work', 'projects', 'life', 'about'];
-    var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var sections = sectionIds.map(function (id) {
+      var el = document.getElementById(id);
+      return el ? { id: id, band: el.closest('.band') || el } : null;
+    }).filter(Boolean);
     var navLinks = {};
     sectionIds.forEach(function (id) {
       var a = nav.querySelector('a[data-nav-id="' + id + '"]');
@@ -105,18 +108,21 @@
         navLinks[id].classList.toggle('on', id === activeId);
       });
     }
-    var visible = {};
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        visible[entry.target.id] = entry.isIntersecting;
-      });
+    function syncNavActive() {
+      var mid = window.innerHeight * 0.42;
+      var nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
       var current = null;
-      for (var i = 0; i < sectionIds.length; i++) {
-        if (visible[sectionIds[i]]) { current = sectionIds[i]; break; }
+      if (nearBottom && sections.length) {
+        current = sections[sections.length - 1].id;
+      } else {
+        sections.forEach(function (s) {
+          if (s.band.getBoundingClientRect().top <= mid) current = s.id;
+        });
       }
       setActive(current);
-    }, { rootMargin: '-28% 0px -55% 0px', threshold: 0 });
-    sections.forEach(function (sec) { spy.observe(sec); });
+    }
+    window.addEventListener('scroll', syncNavActive, { passive: true });
+    syncNavActive();
   }
 
   /* ---------- 滚动隐藏/显示：下滑隐藏，上滑显示 ---------- */

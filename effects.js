@@ -7,15 +7,25 @@
   var hasBands = !!doc.querySelector('.page-bands');
   if (hasBands) doc.documentElement.classList.add('has-bands');
 
-  /* ---------- ⓪ 宽屏右侧极简分幕进度指示点（点击平滑跳幕） ---------- */
+  /* ---------- ⓪ 宽屏右侧极简分幕进度指示点（点击平滑跳幕，自适应首页与子页） ---------- */
   (function chapterDots() {
     if (!hasBands) return;
-    var targets = [
-      { id: 'hero', label: '概览与实机界面' },
-      { id: 'why', label: '为什么需要它' },
-      { id: 'features', label: '核心细节' },
-      { id: 'story', label: '背后的想法' },
-    ].map(function (t) {
+    var isHomeBands = !!doc.getElementById('work');
+    var defs = isHomeBands
+      ? [
+          { id: 'hero', label: '概览' },
+          { id: 'work', label: '人生经历' },
+          { id: 'projects', label: '个人项目' },
+          { id: 'life', label: '工作之外' },
+          { id: 'about', label: '我怎么做事' },
+        ]
+      : [
+          { id: 'hero', label: '概览与实机界面' },
+          { id: 'why', label: '为什么需要它' },
+          { id: 'features', label: '核心细节' },
+          { id: 'story', label: '背后的想法' },
+        ];
+    var targets = defs.map(function (t) {
       var el = doc.getElementById(t.id);
       return el ? { el: el, band: el.closest('.band') || el, label: t.label } : null;
     }).filter(Boolean);
@@ -31,7 +41,8 @@
       b.setAttribute('aria-label', '跳到：' + t.label);
       b.setAttribute('title', t.label);
       b.addEventListener('click', function () {
-        t.band.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: idx === 0 ? 'start' : 'center' });
+        var block = (isHomeBands || idx === 0) ? 'start' : 'center';
+        t.band.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: block });
       });
       nav.appendChild(b);
       return b;
@@ -40,11 +51,16 @@
 
     function syncActive() {
       var mid = window.innerHeight * 0.45;
+      var nearBottom = window.scrollY + window.innerHeight >= doc.documentElement.scrollHeight - 40;
       var activeIdx = 0;
-      targets.forEach(function (t, idx) {
-        var r = t.band.getBoundingClientRect();
-        if (r.top <= mid) activeIdx = idx;
-      });
+      if (nearBottom) {
+        activeIdx = targets.length - 1;
+      } else {
+        targets.forEach(function (t, idx) {
+          var r = t.band.getBoundingClientRect();
+          if (r.top <= mid) activeIdx = idx;
+        });
+      }
       btns.forEach(function (b, idx) { b.classList.toggle('on', idx === activeIdx); });
     }
     window.addEventListener('scroll', syncActive, { passive: true });
@@ -59,6 +75,7 @@
       { parent: '.scene-strip', child: '.scene-col', base: 150, step: 105 },
       { parent: '.feat-bento', child: '.feat-card', base: 110, step: 90 },
       { parent: '.story-aside', child: '.tradeoff-item', base: 140, step: 105 },
+      { parent: '.story-main', child: 'p:not(.terminal-line)', base: 60, step: 95 },
       { parent: '.bento', child: '.card', base: 60, step: 75 },
       { parent: '.cl-list', child: '.cl-item', base: 40, step: 65 },
     ];
@@ -76,15 +93,12 @@
     doc.querySelectorAll('.manifesto-sub').forEach(function (el) { el.style.setProperty('--delay', '140ms'); });
     doc.querySelectorAll('.compare-visual').forEach(function (el) { el.style.setProperty('--delay', '200ms'); });
     doc.querySelectorAll('section:not(.hero) > .meta').forEach(function (el) { el.style.setProperty('--delay', '80ms'); });
-    doc.querySelectorAll('.story-main > p:first-child').forEach(function (el) { el.style.setProperty('--delay', '70ms'); });
-    doc.querySelectorAll('.story-main .quote').forEach(function (el) { el.style.setProperty('--delay', '170ms'); });
-    doc.querySelectorAll('.story-main > p:last-child').forEach(function (el) { el.style.setProperty('--delay', '250ms'); });
     doc.querySelectorAll('.story-aside-kicker').forEach(function (el) { el.style.setProperty('--delay', '60ms'); });
 
     var els = doc.querySelectorAll(
       '.statbar, section:not(.hero) > h2, section:not(.hero) > .meta, .cl-now, .cl-item, .card, .feat-card, ' +
       '.manifesto .kicker, .manifesto-title, .manifesto-sub, .compare-visual, .scene-col, ' +
-      '.story-main > p, .story-aside-kicker, .tradeoff-item, .cta-band, .rowitem, #about > p'
+      '.story-main > p, .story-aside-kicker, .tradeoff-item, .cta-band, #about > p'
     );
     if (!els.length) return;
     els.forEach(function (el) { el.classList.add('reveal'); });
@@ -299,7 +313,7 @@
 
   /* ---------- ⑥ 关于区终端光标（首页） ---------- */
   (function terminalCursor() {
-    var about = doc.querySelector('#about');
+    var about = doc.querySelector('#about .story-main') || doc.querySelector('#about');
     if (!about) return;
     var p = doc.createElement('p');
     p.className = 'terminal-line';

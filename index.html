@@ -3,214 +3,260 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="makeapp 自己搭的个人网站。放做过的小工具，也记听歌、拍照和平时感兴趣的事。">
+  <meta name="description" content="makeapp 的个人网站。从影像创作到影像软件，这里放着自己做的小工具、经历与工作之外的生活。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="makeapp 的个人网站">
-  <meta property="og:description" content="喜欢创作，也喜欢技术。这里放着我做的小工具、想法，以及平时拍照、听歌和玩游戏的日常。">
+  <meta property="og:description" content="与你分享，我所知道的世界。这里放着我做的小工具、经历，以及工作之外的生活。">
   <meta property="og:url" content="https://www.makeapp.top/">
   <link rel="canonical" href="https://www.makeapp.top/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <title>makeapp 的个人网站</title>
   <script>try{if(localStorage.getItem('makeapp-site-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
-  <link rel="stylesheet" href="./site.css?v=8.4">
-  <script src="./nav.js" defer></script>
-  <script src="./effects.js" defer></script>
+  <link rel="stylesheet" href="./site.css?v=8.5">
+  <script src="./nav.js?v=8.5" defer></script>
+  <script src="./effects.js?v=8.5" defer></script>
 </head>
 <body>
-  <main class="site">
+  <main class="page-bands">
 
-    <!-- ① Hero：你是谁 / 你做什么 / 怎么找你 -->
-    <section id="hero" class="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <p class="kicker">makeapp.top</p>
-      <h1 data-tilt>你好，我是 <span class="accent">makeapp</span></h1>
-      <p class="meta">喜欢创作，也喜欢技术。</p>
-      <p class="intro">做过视频、写过文章，后来开始做软件，也陆续做了一些自己的小项目。我喜欢自己动手，看看一个想法最后能做成什么样。<br><br>平时喜欢拍照、听歌、玩游戏，也会开车出去走走。感兴趣的事情越来越多，创作的方式也跟着变。<br><br>这里放着我的作品、想法，以及它们发生时的生活。慢慢翻翻，大概就能认识我了。</p>
+    <!-- ① 第一幕：Hero + 数据条 -->
+    <div class="band band--hero band--home-hero">
+      <section id="hero" class="hero band-inner">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <p class="kicker">makeapp.top</p>
+        <h1 data-tilt>你好，我是 <span class="accent">makeapp</span></h1>
+        <p class="meta">与你分享，我所知道的世界</p>
+        <p class="intro">最早自己剪视频、写公众号，后来从零做过两款影像软件；现在工作之外，也习惯把影像评估、照片整理和日常折腾里的重复麻烦，做成趁手的小工具。</p>
+        <p class="intro intro--sub">平时拍猫、搭家庭影音与无损曲库、也爱宅家打游戏，周末常去川西发呆。慢慢翻翻，大概就能认识我了。</p>
 
-      <div class="contact-row">
-        <a class="contact-btn contact-btn--dark" href="#projects">我做的东西 →</a>
-        <a class="contact-btn contact-btn--light" href="mailto:makeapzl@gmail.com">给我写邮件</a>
-        <a class="contact-btn contact-btn--light" href="https://github.com/makeaplo" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
-          GitHub
-        </a>
-      </div>
-      <p class="small" style="margin-top:14px;"><a href="#life" class="cl-link">看看日常 →</a></p>
-    </section>
-
-    <!-- ② 数据条：可验证的数字 -->
-    <section class="statbar" aria-label="数据概览">
-      <div class="stat"><b>30期</b><span>以前发过的视频</span></div>
-      <div class="stat"><b>10+档</b><span>参与过的综艺衍生节目</span></div>
-      <div class="stat"><b>2款</b><span>从头做起的应用</span></div>
-      <div class="stat"><b>6个</b><span>放在这个站上的项目</span></div>
-    </section>
-
-    <!-- ③ 经历：从内容到工具 -->
-    <section id="work">
-      <h2>人生经历 <span class="cl-badge">PATH</span></h2>
-      <p class="meta">一开始自己剪视频，后来给剪片、修图的人做软件。</p>
-      <div class="cl-wrap">
-        <div class="cl-now">
-          <span class="cl-dot" aria-hidden="true"></span>
-          <div>
-            <span class="no">现在</span>
-            <p class="cl-now-text">最近在继续打磨 <a class="cl-link" href="./focuscull/">FocusCull</a>，一个把多版照片摆在一起对比、留批注和导出离线报告的本地桌面工具。</p>
-          </div>
+        <div class="contact-row">
+          <a class="contact-btn contact-btn--dark" href="#projects">我做的东西 →</a>
+          <a class="contact-btn contact-btn--light" href="mailto:makeapzl@gmail.com">给我写邮件</a>
+          <a class="contact-btn contact-btn--light" href="https://github.com/makeaplo" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+            GitHub
+          </a>
         </div>
+        <p class="small" style="margin-top:14px;"><a href="#life" class="cl-link">先看看工作之外 →</a></p>
+      </section>
 
-        <div class="cl-list">
-          <div class="cl-item">
-            <div class="cl-head"><span class="cl-ver">v4.5</span><span class="cl-date">现在</span><span class="cl-tag cl-tag--accent">工具</span></div>
-            <div class="cl-title">做 FocusCull</div>
-            <ul class="cl-notes">
-              <li>把同一张图的几个版本摆在一起，放大、移动时同步跟动，1.5 版也支持直接放大看相机 RAW 原片。</li>
-              <li>看完可以标星、打分、在图上点位置留批注，再把选中的图和意见打包成离线 HTML 报告。</li>
-            </ul>
+      <section class="statbar band-inner" aria-label="数据概览">
+        <div class="stat"><b>30期</b><span>早期自己发过的视频</span></div>
+        <div class="stat"><b>10+档</b><span>参与过的综艺衍生节目</span></div>
+        <div class="stat"><b>2款</b><span>从头做起的影像软件</span></div>
+        <div class="stat"><b>5个</b><span>放在站上的自研工具</span></div>
+      </section>
+    </div>
+
+    <!-- ② 第二幕：人生经历 -->
+    <div class="band band--alt">
+      <section id="work" class="band-inner">
+        <h2>人生经历 <span class="cl-badge">PATH</span></h2>
+        <p class="meta">一开始自己剪视频、写图文，后来给剪片和修图的人做软件，现在也给自己写趁手的小工具。</p>
+        <div class="cl-wrap">
+          <div class="cl-now">
+            <span class="cl-dot" aria-hidden="true"></span>
+            <div>
+              <span class="no">现在</span>
+              <p class="cl-now-text">最近在继续打磨 <a class="cl-link" href="./focuscull/">FocusCull</a>，同时也在折腾自己的本地 AI 助手协作流，以及围着家庭 NAS、无损音乐库和日常效率写点顺手的小工具。</p>
+            </div>
           </div>
 
-          <div class="cl-item">
-            <div class="cl-head"><span class="cl-ver">v4.0</span><span class="cl-date">从剪辑到设计</span><span class="cl-tag cl-tag--accent">APP</span></div>
-            <div class="cl-title">做手机上的剪辑软件</div>
-            <ul class="cl-notes">
-              <li>在电脑上用鼠标和键盘剪片子，换到手机上，就要重新想用手指怎么点、怎么拖。</li>
-              <li>上线以后也跟过反馈，看看大家在哪一步卡住，下个版本再改。</li>
-            </ul>
+          <div class="cl-list">
+            <div class="cl-item">
+              <div class="cl-head"><span class="cl-ver">v4.5</span><span class="cl-date">现在</span><span class="cl-tag cl-tag--accent">个人工具</span></div>
+              <div class="cl-title">用 AI 辅助，把自己的痛点做成小软件</div>
+              <ul class="cl-notes">
+                <li>工作和日常里碰到重复磨人的步骤，就自己理清流程、画界面、写代码并补上自动测试，慢慢打磨成能长期用下去的工具。</li>
+                <li>从本地多版本图片对比工作台 FocusCull、摄影交付批处理 PhotoToolbox，到连自家无损曲库的 iOS 播放器 NaviLyrics 和 macOS 输入法锁，都是这么长出来的。</li>
+              </ul>
+            </div>
+
+            <div class="cl-item">
+              <div class="cl-head"><span class="cl-ver">v4.0</span><span class="cl-date">从剪辑到做软件</span><span class="cl-tag cl-tag--accent">影像软件</span></div>
+              <div class="cl-title">从零做过两款影像创作软件</div>
+              <ul class="cl-notes">
+                <li>一款是手机上的剪辑软件：在电脑上用鼠标键盘剪片，换到手机上，就要重新想清楚手指怎么点、怎么拖才顺手。</li>
+                <li>另一款是电脑上的修图与人像处理工具：上线后持续跟进真实反馈、反复验收效果细节，也正是这段经历埋下了后来做 FocusCull 的念头。</li>
+              </ul>
+            </div>
+
+            <div class="cl-item">
+              <div class="cl-head"><span class="cl-ver">v3.0</span><span class="cl-date">做节目</span><span class="cl-tag">节目制作</span></div>
+              <div class="cl-title">做过综艺编导和后期</div>
+              <ul class="cl-notes">
+                <li>参与过 10 余档综艺衍生节目。拿到一大堆素材，要想清楚先用哪一段、后面怎么接，节奏和故事才立得住。</li>
+                <li>也剪过广告片，做过调色和合成；这段在一线做后期的经历，让我后来设计软件时特别在意操作顺不顺手。</li>
+              </ul>
+            </div>
+
+            <div class="cl-item">
+              <div class="cl-head"><span class="cl-ver">v2.0</span><span class="cl-date">写图文</span><span class="cl-tag">图文与建站</span></div>
+              <div class="cl-title">写公众号，也自己搭网站</div>
+              <ul class="cl-notes">
+                <li>写过微信公众号，从选题、写稿到排版发出去，整套流程都亲手走过。</li>
+                <li>还搭过一个小系统，把原本要手工登记和核对的事搬到网页上做，算是最早尝到「写工具省时间」的甜头。</li>
+              </ul>
+            </div>
+
+            <div class="cl-item">
+              <div class="cl-head"><span class="cl-ver">v1.0</span><span class="cl-date">早期创作</span><span class="cl-tag">早期创作</span></div>
+              <div class="cl-title">开始在网上发自己的视频</div>
+              <ul class="cl-notes">
+                <li>最早是自己学剪辑，做完就发到网上，陆续发了 30 期。</li>
+                <li>后来也学着写网页、买了域名，给自己搭了个小站，就是你现在看到的这个。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ③ 第三幕：个人项目 -->
+    <div class="band">
+      <section id="projects" class="band-inner">
+        <h2>把顺手想解决的问题，做成工具</h2>
+        <p class="meta">平时做影像评估、整理照片、折腾系统时遇到的重复麻烦，我会直接动手写成小软件。每一件都是自己真的在用的东西。</p>
+        <div class="bento">
+          <a class="card card--wide card--featured" href="./focuscull/">
+            <span class="no">代表项目 · 桌面工具</span>
+            <span class="t">FocusCull</span>
+            <p class="d">最初为了验收 AI 影像效果做的本地桌面工具：用同一批图把 v1、v2、v3 和竞品摆在一起同步放大对比，找出最好的版本、看清整体涨跌，在图上点位置留批注，看完导出离线网页报告。平时修图挑片也顺手。</p>
+            <div class="card-media"><img src="./focuscull/focuscull-grid.jpg" alt="FocusCull v1.5 并列对比与图上批注界面截图" loading="lazy"></div>
+            <span class="aud">v1.5 · macOS &amp; Windows · Python / Qt · 纯本地运行</span>
+            <span class="go">查看详情与演示报告 →</span>
+          </a>
+
+          <a class="card card--half" href="https://github.com/makeaplo/photo_toolbox" target="_blank" rel="noreferrer">
+            <span class="no">摄影工具 · 桌面</span>
+            <span class="t">PhotoToolbox</span>
+            <p class="d">面向摄影后期与交付流程的批处理工作台：内置 ExifTool 批量导出元数据 CSV、按机型/焦段/ISO 条件筛选并自动分桶、核对 RAW 与 JPG 是否漏修漏导，也支持批量校时。</p>
+            <span class="aud">Python / ExifTool · 开源</span>
+            <span class="go">GitHub →</span>
+          </a>
+
+          <a class="card card--half" href="https://github.com/makeaplo/PerfMonitor" target="_blank" rel="noreferrer">
+            <span class="no">性能诊断 · 桌面</span>
+            <span class="t">PerfMonitor</span>
+            <p class="d">桌面进程性能采样与诊断工具（Windows 诊断完整，已接入 macOS 适配）：持续采集 CPU、内存、线程、磁盘 I/O 及 GPU 各引擎与显存占用，自动生成 CSV、硬件快照和轻量诊断摘要。</p>
+            <span class="aud">Windows / macOS · Python · 开源</span>
+            <span class="go">GitHub →</span>
+          </a>
+
+          <a class="card card--half" href="https://github.com/makeaplo/NaviLyrics" target="_blank" rel="noreferrer">
+            <span class="no">音乐播放 · iOS / iPadOS</span>
+            <span class="t">NaviLyrics</span>
+            <p class="d">给自己家 NAS 上的 Navidrome 无损曲库写的原生播放器：纯 SwiftUI 零第三方依赖，原格式串流 FLAC，主打接近 Apple Music 的逐字/逐行同步歌词、翻译与连续播放体验。</p>
+            <span class="aud">Swift 6 / SwiftUI · 自用开发中 · 开源</span>
+            <span class="go">GitHub →</span>
+          </a>
+
+          <a class="card card--half" href="https://github.com/makeaplo/input-method-lock" target="_blank" rel="noreferrer">
+            <span class="no">效率工具 · macOS</span>
+            <span class="t">输入法锁</span>
+            <p class="d">常驻 macOS 菜单栏的极简输入法锁定工具：不建窗口、无 Dock 图标、无需辅助功能或管理员权限，输入法乱跳时自动拉回指定源，同时保留中文输入法正常切中英文。</p>
+            <span class="aud">Objective-C / Carbon / AppKit · 零依赖 · 开源</span>
+            <span class="go">GitHub →</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ④ 第四幕：工作之外 -->
+    <div class="band band--alt">
+      <section id="life" class="band-inner">
+        <h2>工作之外</h2>
+        <p class="meta">认识我，从工作之外开始：猫、相机、无损歌单、一趟不赶路的周末，还有总忍不住查明白的那些事。</p>
+        <div class="bento">
+          <div class="card card--half">
+            <span class="no">PHOTO · 摄影</span>
+            <span class="t">摄影</span>
+            <p class="d">索尼 A7M4 随身，24-105G 日常挂机，为了补齐远摄反复权衡重量、画质和差价，最终配了一支腾龙 50-400mm。拍猫、拍旅途，也拍刚做完的工具。</p>
+          </div>
+          <div class="card card--half">
+            <span class="no">CAT · 养猫</span>
+            <span class="t">养猫</span>
+            <p class="d">金渐层「嘟嘟」。有点怕生，但对家人很亲；顺便兼任了新镜头追焦测试和 FocusCull 放大查毛发细节的头号模特。</p>
+          </div>
+          <div class="card card--half">
+            <span class="no">MUSIC · 音乐</span>
+            <span class="t">音乐品味</span>
+            <p class="d">自建 696 首无损曲库：Taylor Swift 210 首 × 周杰伦 157 首双修。不只听，还写过一套音乐情绪指南——把“惊喜”拆成预期 × 偏离 × 回收；为了手机连自家 NAS 听歌有好看的同步歌词，干脆写了 NaviLyrics。</p>
+          </div>
+          <div class="card card--half">
+            <span class="no">GAME · 游戏</span>
+            <span class="t">游戏</span>
+            <p class="d">Steam + PS5 + Xbox + Switch 四平台玩家。Steam 101 款，通关率 35%——玩得慢，但通关的都是真喜欢；PS5 上 Just Dance 是全家一起玩的，也在慢慢逛黑神话和欧卡 2。</p>
+            <span class="go"><a href="https://space.bilibili.com/164620" target="_blank" rel="noreferrer">B站 →</a> · <a href="https://www.douyu.com/3869" target="_blank" rel="noreferrer">斗鱼 →</a> · <a href="https://steamcommunity.com/profiles/76561198073465820/" target="_blank" rel="noreferrer">Steam →</a> · <a href="https://web.xiaoheihe.cn/account/game_asset_statistic/home?user_id=15076061" target="_blank" rel="noreferrer">小黑盒 →</a></span>
+          </div>
+          <div class="card card--half">
+            <span class="no">TRAVEL · 旅行</span>
+            <span class="t">旅行</span>
+            <p class="d">成都出发短途自驾或周末高铁，自己攒了个 150 个目的地的备选库，偏爱往川西、西北或者去西昌晒太阳拍蓝花楹。原则就四个字：松弛，不打卡。</p>
+          </div>
+          <div class="card card--half">
+            <span class="no">MOVIE · 电影</span>
+            <span class="t">电影</span>
+            <p class="d">175+ 部本地片库收藏，诺兰、维伦纽瓦、新海诚轮着看。收片原则：画质是底线，故事密度和导演风格才是留下来的理由；最近也顺手体验起了实体蓝光碟片。</p>
           </div>
 
-          <div class="cl-item">
-            <div class="cl-head"><span class="cl-ver">v3.0</span><span class="cl-date">做节目</span><span class="cl-tag">PGC</span></div>
-            <div class="cl-title">做过综艺编导和后期</div>
-            <ul class="cl-notes">
-              <li>参与过 10 余档综艺衍生节目。拿到素材，要想先用哪一段，后面怎么接，故事才讲得清楚。</li>
-              <li>也剪过广告片，做过调色和合成。</li>
-            </ul>
-          </div>
-
-          <div class="cl-item">
-            <div class="cl-head"><span class="cl-ver">v2.0</span><span class="cl-date">写图文</span><span class="cl-tag">公众号</span></div>
-            <div class="cl-title">写公众号，也做网站</div>
-            <ul class="cl-notes">
-              <li>写过微信公众号，从选题、写稿到排好发出去，这些都做过。</li>
-              <li>还搭过一个小系统，把原来要手工登记的事放到网页上做。</li>
-            </ul>
-          </div>
-
-          <div class="cl-item">
-            <div class="cl-head"><span class="cl-ver">v1.0</span><span class="cl-date">早期创作</span><span class="cl-tag">UGC</span></div>
-            <div class="cl-title">开始在网上发自己的视频</div>
-            <ul class="cl-notes">
-              <li>最早是自己学剪辑，做完就发到网上，陆续发了 30 期。</li>
-              <li>后来也学着做网页，给自己搭了个站，就是你现在看的这个。</li>
-            </ul>
+          <div class="card card--wide card--curiosity">
+            <span class="no">SYSTEMS &amp; CURIOSITY · 折腾与好奇心</span>
+            <span class="t">把生活里的小黑箱理顺，也把冒出来的好奇心查明白</span>
+            <p class="d">不算极客发烧友，只是习惯遇到烦人的小摩擦就亲手理清楚——信息够透明、路径够顺手，人就会踏实很多。</p>
+            <div class="curiosity-grid">
+              <div class="curiosity-item">
+                <h3>家庭影音与 NAS</h3>
+                <p>自己搭本地 4K 片库与无损曲库、双 Apple TV 统一客厅和卧室的观影体验，也折腾过智能家居的稳定性和降噪边界。</p>
+              </div>
+              <div class="curiosity-item">
+                <h3>本地 AI 助手协作流</h3>
+                <p>把 AI 当成外脑和对手盘，拿来做代码审查、日常复盘和深度调研；不追热词，隔几周还会冷静算笔投入产出比，真能省力才留进流程。</p>
+              </div>
+              <div class="curiosity-item">
+                <h3>漫无边界的小研究</h3>
+                <p>从镜头光学权衡，到突然起兴去深挖彝文延续、十月太阳历和古文字争议——把各方观点与证据链理清楚，本身就很有意思。</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- ④ 个人项目 -->
-    <section id="projects">
-      <h2>把顺手想解决的问题，做成工具</h2>
-      <p class="meta">平时做影像和折腾设备时遇到的重复麻烦，我会自己动手写成小软件。从理清步骤、画界面到写完发布，都是慢慢打磨出来的。</p>
-      <div class="bento">
-        <a class="card card--wide" href="./focuscull/">
-          <span class="no">FEATURED · DESKTOP</span>
-          <span class="t">FocusCull</span>
-          <p class="d">最初为了验收 AI 影像效果做的桌面工具：用同一批图把 v1、v2、v3 甚至竞品摆在一起同步放大对比，找出最好的版本、看清整体是提升还是下降，在图上点位置标问题，看完导出离线网页报告。平时修图挑片也顺手。</p>
-          <div class="card-media"><img src="./focuscull/focuscull-grid.jpg" alt="FocusCull v1.5 并列对比与图上批注界面截图" loading="lazy"></div>
-          <span class="aud">v1.5 · macOS &amp; Windows · 纯本地运行</span>
-          <span class="go">查看详情 →</span>
-        </a>
+    <!-- ⑤ 第五幕：我怎么做事 + 页脚 -->
+    <div class="band">
+      <section id="about" class="band-inner">
+        <h2>我怎么做事</h2>
+        <div class="story-grid">
+          <div class="story-main">
+            <p>我不太喜欢停在「大概差不多」的感觉上。无论是选一支镜头、搭一套家庭影音系统，还是做一个桌面工具，我都习惯先把边界和事实查清楚，再决定值不值得动手。</p>
+            <p>这些年从自己剪片、调色，到设计影像软件，再到用 AI 辅助写代码，手上的工具一直在换，但做的事情其实没怎么变——把麻烦的事理顺，做成自己和别人都真的用得上的东西。</p>
+            <p>如果你也在折腾影像工具、本地 AI 工作流，或者对这里面的哪个项目感兴趣，欢迎写信聊聊：<a href="mailto:makeapzl@gmail.com" class="cl-link">makeapzl@gmail.com</a></p>
+          </div>
 
-        <a class="card card--half" href="https://github.com/makeaplo/photo_toolbox" target="_blank" rel="noreferrer">
-          <span class="no">TOOL</span>
-          <span class="t">PhotoToolbox</span>
-          <p class="d">摄影交付前的批处理小工具：批量读取 EXIF、按参数筛选归类、核对 RAW/JPG 是否缺漏，把重复又容易出错的检查变成一键操作。</p>
-          <span class="go">GitHub →</span>
-        </a>
-
-        <a class="card card--half" href="https://github.com/makeaplo/PerfMonitor" target="_blank" rel="noreferrer">
-          <span class="no">TOOL</span>
-          <span class="t">PerfMonitor</span>
-          <p class="d">macOS 性能监控工具，实时查看 CPU、内存和进程占用情况。</p>
-          <span class="go">GitHub →</span>
-        </a>
-
-        <a class="card card--third" href="https://github.com/makeaplo/nas_photo_uploader" target="_blank" rel="noreferrer">
-          <span class="no">TOOL</span>
-          <span class="t">nas_photo_uploader</span>
-          <p class="d">NAS 照片自动上传工具，基于 Flutter 实现。</p>
-          <span class="go">GitHub →</span>
-        </a>
-
-        <a class="card card--third" href="https://github.com/makeaplo/wechat_MD" target="_blank" rel="noreferrer">
-          <span class="no">OPEN SOURCE</span>
-          <span class="t">wechat_MD</span>
-          <p class="d">公众号发文 Markdown 归档整理工具。</p>
-          <span class="go">GitHub →</span>
-        </a>
-
-        <a class="card card--third" href="https://github.com/makeaplo/markdown-css-themes" target="_blank" rel="noreferrer">
-          <span class="no">OPEN SOURCE</span>
-          <span class="t">markdown-css-themes</span>
-          <p class="d">一套 Markdown 渲染 CSS 主题，写作与发布两用。</p>
-          <span class="go">GitHub →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ⑤ 生活 -->
-    <section id="life">
-      <h2>工作之外</h2>
-      <p class="meta">认识我，从工作之外开始：猫、相机、歌单和下一趟自驾。</p>
-      <div class="bento">
-        <div class="card card--half">
-          <span class="no">PHOTO</span>
-          <span class="t">摄影</span>
-          <p class="d">索尼 A7M4 随身，24-105mm 挂机、50-400mm 望远。拍猫、拍旅途，也拍产品。</p>
+          <div class="story-aside">
+            <p class="story-aside-kicker">三个一直在守的习惯</p>
+            <div class="tradeoff-item">
+              <h3>先核事实，再拍板</h3>
+              <p>不凭模糊印象做决定。看规格、问真实使用摩擦、拿小样本先验证，省下的是后面反复返工的时间。</p>
+            </div>
+            <div class="tradeoff-item">
+              <h3>把“感觉”落成看得见的证据</h3>
+              <p>面对普通使用者，把复杂步骤藏在顺手的操作后面；面对需要核对细节的场景，想办法把主观感受变成看得见、可回溯的记录。</p>
+            </div>
+            <div class="tradeoff-item">
+              <h3>克制功能，好用才留</h3>
+              <p>工具和流程都不是越多越好。一个功能如果维护比收益重、或者两周用不上，宁愿砍掉，把精力留给每天真会点开的那几步。</p>
+            </div>
+          </div>
         </div>
-        <div class="card card--half">
-          <span class="no">CAT</span>
-          <span class="t">养猫</span>
-          <p class="d">金渐层「嘟嘟」，一岁。怕生，但对家人很亲。</p>
-        </div>
-        <div class="card card--half">
-          <span class="no">MUSIC</span>
-          <span class="t">音乐品味</span>
-          <p class="d">自建 696 首无损曲库：Taylor Swift 210 首 × 周杰伦 157 首双修。不只听，还写过一套音乐情绪指南——把“惊喜”拆成预期 × 偏离 × 回收。</p>
-        </div>
-        <div class="card card--half">
-          <span class="no">GAME</span>
-          <span class="t">游戏</span>
-          <p class="d">Steam + PS5 + Xbox + Switch 四平台玩家。Steam 101 款，通关率 35%——玩得慢，但通关的都是真喜欢；PS5 上 Just Dance 是全家一起玩的，近期在玩黑神话与欧卡2。</p>
-          <span class="go"><a href="https://space.bilibili.com/164620" target="_blank" rel="noreferrer">B站 →</a> · <a href="https://www.douyu.com/3869" target="_blank" rel="noreferrer">斗鱼 →</a> · <a href="https://steamcommunity.com/profiles/76561198073465820/" target="_blank" rel="noreferrer">Steam →</a> · <a href="https://web.xiaoheihe.cn/account/game_asset_statistic/home?user_id=15076061" target="_blank" rel="noreferrer">小黑盒 →</a></span>
-        </div>
-        <div class="card card--half">
-          <span class="no">TRAVEL</span>
-          <span class="t">旅行</span>
-          <p class="d">成都出发短途自驾，自己攒了个 150 个目的地的备选库，偏爱往川西和西北走。原则：松弛，不打卡。</p>
-        </div>
-        <div class="card card--half">
-          <span class="no">MOVIE</span>
-          <span class="t">电影</span>
-          <p class="d">173 部收藏，诺兰、维伦纽瓦、新海诚轮着看。收片原则：画质是底线，故事密度和导演风格才是留下来的理由。</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ⑥ 关于 -->
-    <section id="about">
-      <h2>我怎么做事</h2>
-      <p>动手之前，我习惯先想清三件事：具体要解决什么麻烦？做到什么程度算真的好用？花出去的时间值不值得？面对普通使用者，我尽量把复杂步骤藏在顺手的操作后面；面对需要核对细节的场景，我想办法把“凭感觉”变成看得见、说得清的记录。</p>
-      <p>这些年从自己剪片、调色，到后来设计软件、用 AI 辅助写代码，手上的工具一直在换，但做的事情其实没怎么变——把麻烦的事理顺，做成别人也用得上的东西。</p>
-      <p>如果你也在折腾影像工具，或者对这里面的哪个项目感兴趣，欢迎写信聊聊：<a href="mailto:makeapzl@gmail.com" class="cl-link">makeapzl@gmail.com</a></p>
-    </section>
-
-    <!-- ⑦ 页脚 -->
-    <footer class="site-footer">
-      <p class="small">© <span id="year">2026</span> makeapp · <a href="mailto:makeapzl@gmail.com">邮箱</a> · <a href="https://github.com/makeaplo" target="_blank" rel="noreferrer">GitHub</a></p>
-    </footer>
+      <footer class="site-footer band-inner">
+        <p class="small">© <span id="year">2026</span> makeapp · <a href="mailto:makeapzl@gmail.com">邮箱</a> · <a href="https://github.com/makeaplo" target="_blank" rel="noreferrer">GitHub</a> · <a href="./focuscull/">FocusCull</a></p>
+      </footer>
+    </div>
 
   </main>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
