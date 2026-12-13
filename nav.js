@@ -8,6 +8,7 @@
   var BASE = location.pathname.indexOf('/makeapp-site') === 0 ? '/makeapp-site' : '';
   var LINKS = [
     { href: BASE + '/focuscull/', label: 'FocusCull', id: 'focuscull' },
+    { href: BASE + '/navilyrics/', label: 'NaviLyrics', id: 'navilyrics' },
     { href: BASE + '/#work', label: '经历', id: 'work' },
     { href: BASE + '/#projects', label: '项目', id: 'projects' },
     { href: BASE + '/#life', label: '生活', id: 'life' },

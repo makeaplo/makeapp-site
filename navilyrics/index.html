@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>NaviLyrics · 为 Navidrome 打造的 iPhone 与 iPad 音乐播放器</title>
+  <meta name="description" content="让私藏的歌，逐字亮起来。NaviLyrics 为 iPhone 和 iPad 带来 Navidrome 原格式串流、逐字同步歌词与心动推荐。在线试听三段演示，查看 App 截图与安装指南。">
+  <meta name="theme-color" content="#0a0d1b">
+  <link rel="canonical" href="https://www.makeapp.top/navilyrics/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NaviLyrics · 让私藏的歌，逐字亮起来。">
+  <meta property="og:description" content="为 Navidrome 打造的原生 iOS 播放器。试听三段音乐，体验同步歌词与封面聚焦。">
+  <meta property="og:url" content="https://www.makeapp.top/navilyrics/">
+  <meta property="og:image" content="https://www.makeapp.top/navilyrics/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="暮色海岸背景下的 NaviLyrics 逐字歌词演示">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="preload" as="image" href="./assets/first-light.webp">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./player.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56V20.6c-3.25.7-3.94-1.36-3.94-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.09 1.79 1.21 1.79 1.21 1.03 1.79 2.72 1.28 3.39.98.1-.76.4-1.28.74-1.57-2.6-.3-5.32-1.3-5.32-5.78 0-1.28.45-2.32 1.2-3.13-.12-.3-.52-1.49.12-3.1 0 0 .98-.32 3.2 1.19a11.2 11.2 0 0 1 5.82 0c2.23-1.51 3.2-1.19 3.2-1.19.65 1.61.25 2.8.13 3.1.75.81 1.2 1.85 1.2 3.13 0 4.5-2.73 5.48-5.33 5.77.42.36.8 1.08.8 2.17v3.12c0 .32.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.2c0-1.5 1.53-2.36 2.87-1.57l13.03 7.8c1.2.73 1.2 2.41 0 3.14l-13.03 7.8C6.53 22.16 5 21.3 5 19.8Z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><rect x="4.5" y="3" width="5.4" height="18" rx="1.5"/><rect x="14" y="3" width="5.4" height="18" rx="1.5"/></g></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M3 4c0-1.4 1.2-1.9 2.4-1.2L18 10.6V4a1.7 1.7 0 0 1 3.4 0v16a1.7 1.7 0 0 1-3.4 0v-6.6L5.4 21.2C4.2 21.9 3 21.4 3 20Z"/></symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 13 12h3m-3 3 3-3-3-3M3 18h2c1.7 0 3-1.5 4.3-3.4m5.3-6.1C15.8 6.8 17 6 18.5 6H21m-3-3 3 3-3 3"/></symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24"><path d="M17 2.5 20.5 6 17 9.5M20 6H8a5 5 0 0 0-5 5v2m4 8.5L3.5 18 7 14.5M4 18h12a5 5 0 0 0 5-5v-2"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21S2 15.1 2 8.5A5.5 5.5 0 0 1 12 5.4 5.5 5.5 0 0 1 22 8.5C22 15.1 12 21 12 21Z"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></symbol>
+    <symbol id="icon-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24"><path d="M5 8v8M9.5 3v18M14 5v14M18.5 9v6"/></symbol>
+  </svg>
+  <main>
+    <section class="hero" id="overview" data-song="0" aria-labelledby="title">
+      <div class="landscape" aria-hidden="true">
+        <img src="./assets/first-light.webp" alt="" fetchpriority="high">
+        <img src="./assets/city-rain.webp" alt="" fetchpriority="low">
+        <img src="./assets/slow-orbit.webp" alt="" fetchpriority="low">
+        <div class="stars"></div>
+      </div>
+      <header class="header wrap">
+        <a class="brand" href="#overview"><img src="./assets/icon.png" alt="" width="38" height="38">NaviLyrics</a>
+        <nav id="nav" aria-label="页面导航">
+          <a href="#overview" aria-current="location">概览</a>
+          <a href="#features">功能亮点</a>
+          <a href="#install">安装指南</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+        <a class="github" href="https://github.com/makeaplo/NaviLyrics" target="_blank" rel="noopener noreferrer"><svg><use href="#icon-github"/></svg>GitHub<svg class="out"><use href="#icon-arrow"/></svg></a>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="导航菜单"><span></span><span></span></button>
+      </header>
+      <div class="stage wrap">
+        <div class="pitch">
+          <div class="platform"><svg><use href="#icon-music"/></svg>iOS &amp; iPadOS <i></i> 原生音乐播放器</div>
+          <h1 id="title">NaviLyrics</h1>
+          <p class="tagline">让私藏的歌，逐字亮起来。</p>
+          <p class="description">连接你的 Navidrome 音乐库，享受无损串流、<br class="wide">逐字同步歌词和为你挑选的下一首。</p>
+          <div class="actions">
+            <button class="primary toggle" id="listen"><svg><use href="#icon-play"/></svg><span>播放演示</span></button>
+            <a class="secondary" href="#install">安装指南<svg><use href="#icon-down"/></svg></a>
+          </div>
+          <noscript><p>开启 JavaScript 即可试听和切歌。</p></noscript>
+        </div>
+        <div class="showcase" id="demo" role="region" aria-label="NaviLyrics 网页播放器演示">
+          <div class="phone">
+            <div class="shell">
+              <div class="screen">
+                <div class="status" aria-hidden="true">
+                  <strong>9:41</strong><i></i>
+                  <svg viewBox="0 0 78 15" fill="currentColor" stroke="none">
+                    <rect y="9" width="3.4" height="4.5" rx="1"/><rect x="5" y="6.5" width="3.4" height="7" rx="1"/><rect x="10" y="4" width="3.4" height="9.5" rx="1"/><rect x="15" y="1.5" width="3.4" height="12" rx="1"/>
+                    <path d="M24 4.2q9-8 18 0l-2.2 2.3q-6.8-6-13.6 0zm3.4 3.4q5.6-5.2 11.2 0l-2 2.1q-3.6-3.1-7.2 0zm3.1 3.2q2.5-2.2 5 0L33 13.6Z"/>
+                    <rect x="48" y="1.5" width="25" height="12" rx="3" fill="none" stroke="currentColor" opacity=".65"/><rect x="50" y="3.5" width="21" height="8" rx="1.5"/><rect x="74.5" y="5" width="2" height="5" rx="1"/>
+                  </svg>
+                </div>
+                <div class="grab"></div>
+                <div class="now">
+                  <button id="art" aria-label="放大封面" title="放大封面"><img class="sleeve" src="./assets/first-light-cover.webp" alt=""></button>
+                  <div class="meta" aria-live="polite"><strong id="track">First Light</strong><span>NaviLyrics Studio</span></div>
+                  <button id="favorite" aria-pressed="true" aria-label="喜欢这首演示曲"><svg><use href="#icon-heart"/></svg></button>
+                  <button id="playlist" aria-expanded="false" aria-controls="queue" aria-label="演示曲目列表"><svg><use href="#icon-list"/></svg></button>
+                </div>
+                <div class="display">
+                  <div id="lyrics" aria-label="点按歌词跳转到对应位置"></div>
+                  <button id="cover" hidden aria-label="返回歌词">
+                    <img class="sleeve" src="./assets/first-light-cover.webp" alt="">
+                    <b id="cover-title">First Light</b><span id="countdown"></span>
+                  </button>
+                  <div id="queue" hidden><h2>试听曲目</h2><p>原创器乐 · 双语歌词演示</p></div>
+                </div>
+                <div class="transport">
+                  <input id="seek" type="range" min="0" max="32" value="12" step="0.01" aria-label="试听进度">
+                  <div class="time"><span id="elapsed">0:12</span><span class="quality">MP3 · 160 kbps</span><span id="left">−0:20</span></div>
+                  <div class="controls">
+                    <button id="shuffle" aria-pressed="false" aria-label="随机播放"><svg><use href="#icon-shuffle"/></svg></button>
+                    <button id="prev" aria-label="上一首"><svg><use href="#icon-next"/></svg></button>
+                    <button class="toggle" id="play" aria-label="播放演示"><svg><use href="#icon-play"/></svg></button>
+                    <button id="next" aria-label="下一首"><svg><use href="#icon-next"/></svg></button>
+                    <button id="repeat" aria-pressed="false" aria-label="单曲循环"><svg><use href="#icon-repeat"/></svg></button>
+                  </div>
+                </div>
+                <div class="home-line"></div>
+              </div>
+            </div>
+          </div>
+          <p class="hint" role="status">点歌词跳转 · 点封面放大</p>
+          <audio id="audio" preload="metadata" src="./assets/first-light.mp3"></audio>
+        </div>
+        <div class="scenes" role="group" aria-label="切换试听曲目和场景">
+          <div class="thumbs">
+            <button aria-pressed="true" aria-label="选择 First Light"><img src="./assets/first-light-cover.webp" alt=""></button>
+            <button aria-pressed="false" aria-label="选择 City Rain"><img src="./assets/city-rain-cover.webp" alt=""></button>
+            <button aria-pressed="false" aria-label="选择 Slow Orbit"><img src="./assets/slow-orbit-cover.webp" alt=""></button>
+          </div>
+          <div class="legend"><span><i class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></i>试听曲目</span><b id="scene-title">First Light</b></div>
+        </div>
+        <a href="#features" class="explore" aria-label="向下浏览功能亮点"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
+      </div>
+    </section>
+    <section id="features" class="wrap section" aria-labelledby="feature-title">
+      <div class="words">
+        <p class="eyebrow"><svg><use href="#icon-pulse"/></svg>功能亮点</p>
+        <h2 id="feature-title">从第一句，<br>听到下一首。</h2>
+        <div class="features">
+          <details name="feature" open>
+            <summary><span>01</span>逐字同步歌词</summary>
+            <p>点到哪一句，就从哪一句开始听。支持 Enhanced LRC 和 YRC 逐字时间，还能对照译文和罗马音，自己调节字号、行距和时间偏移。</p>
+          </details>
+          <details name="feature">
+            <summary><span>02</span>封面聚焦</summary>
+            <p>轻点小封面，放大欣赏专辑细节。背景跟着封面取色，有歌词时，停留 15 秒不操作就会自动回到歌词页。</p>
+          </details>
+          <details name="feature">
+            <summary><span>03</span>心动模式</summary>
+            <p>从一首喜欢的歌出发，结合收藏、听完和跳过的记录，在你的曲库里接着选歌。配置 AudioMuse 声学特征包后，还能按声音相似度挑选。</p>
+          </details>
+        </div>
+      </div>
+      <figure class="gallery" data-view="0">
+        <div class="device-shot">
+          <img src="./assets/lyrics.png" loading="lazy" width="379" height="820" alt="App 逐字高亮与中文翻译">
+          <img src="./assets/cover.png" loading="lazy" width="379" height="820" alt="App 封面模式和自动返回倒计时" hidden>
+          <img src="./assets/home.png" loading="lazy" width="379" height="820" alt="App 首页的心动模式、听歌回顾和推荐" hidden>
+        </div>
+        <figcaption>App 模拟器截图 · 演示曲库</figcaption>
+      </figure>
+    </section>
+    <section id="install" class="install" aria-labelledby="install-title">
+      <div class="wrap section">
+        <div>
+          <p class="eyebrow"><svg><use href="#icon-down"/></svg>安装指南</p>
+          <h2 id="install-title">把曲库带在身边。</h2>
+          <p class="requirements">iPhone 与 iPad · iOS / iPadOS 18 及以上</p>
+          <a class="primary" href="https://github.com/makeaplo/NaviLyrics" target="_blank" rel="noopener noreferrer"><svg><use href="#icon-github"/></svg>获取源码<svg class="out"><use href="#icon-arrow"/></svg></a>
+        </div>
+        <ol>
+          <li><h3>准备音乐库</h3><p>确认手机或平板能访问你的 Navidrome 服务器，准备好服务器地址和账号。</p></li>
+          <li><h3>用 Xcode 安装</h3><p>在 Mac 上用 Xcode 26 或更新版本打开 NaviLyrics.xcodeproj，选择签名团队，连接设备并运行。<a href="https://github.com/makeaplo/NaviLyrics/blob/master/README-MAC.md" target="_blank" rel="noopener noreferrer">查看详细步骤 <svg><use href="#icon-arrow"/></svg></a></p></li>
+          <li><h3>登录，选一首喜欢的歌</h3><p>在 App 里填入地址、用户名和密码。专辑、歌单和收藏都从自己的服务器读取。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <div>
+        <details><summary>需要自己准备音乐吗？</summary><p>需要。NaviLyrics 是面向个人曲库的原生播放器，主要适配 Navidrome，使用 OpenSubsonic 接口。这里的三段器乐和双语示例仅用于演示网页交互，无需登录。</p></details>
+        <details><summary>能从 App Store 直接下载吗？</summary><p>目前是自用开发版，这里提供 GitHub 源码和安装说明。安装到自己的设备需要一台 Mac、Xcode 和 Apple 账号。</p></details>
+        <details><summary>可以播放无损音乐或离线听歌吗？</summary><p>支持串流服务器返回的 FLAC、MP3 等格式。能否无损播放取决于源文件和服务器转码设置。目前主要用于在线串流，播放时请保持与服务器的连接。</p></details>
+        <details><summary>每首歌都有逐字歌词吗？</summary><p>实际效果取决于歌词文件。带逐字时间的歌词按原有时间高亮，普通逐行歌词可以模拟逐字效果。曲库里没有歌词时，也可以从 LRCLIB 查找匹配版本。</p></details>
+        <details><summary>听歌和心动模式需要配置 AI 吗？</summary><p>基础播放、同步歌词和本机推荐都可以独立使用。DeepSeek 翻译和赏析等功能需要另外配置，调用第三方服务可能产生费用。</p></details>
+      </div>
+    </section>
+  </main>
+  <aside id="mini" aria-label="迷你播放器" hidden>
+    <a href="#demo" aria-label="返回演示播放器"><img class="sleeve" src="./assets/first-light-cover.webp" alt=""><b id="mini-title">First Light</b></a>
+    <button class="toggle" id="mini-play" aria-label="暂停演示"><svg><use href="#icon-pause"/></svg></button>
+    <button id="mini-next" aria-label="下一首"><svg><use href="#icon-next"/></svg></button>
+  </aside>
+  <footer class="wrap">
+    <a class="brand" href="#overview"><img src="./assets/icon.png" alt="" width="30" height="30">NaviLyrics</a>
+    <a href="../">返回 makeapp</a>
+    <a href="https://github.com/makeaplo/NaviLyrics/issues" target="_blank" rel="noopener noreferrer">反馈问题 <svg><use href="#icon-arrow"/></svg></a>
+    <a href="#overview" aria-label="返回顶部"><svg><use href="#icon-down"/></svg></a>
+  </footer>
+</body>
+</html>
