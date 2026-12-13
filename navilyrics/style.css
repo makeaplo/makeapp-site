@@ -132,7 +132,7 @@ button:active,.actions a:active{transform:scale(.96)}
 #playlist[aria-expanded="true"] svg{color:var(--accent)}
 .display{position:relative;flex:1;min-height:0;margin:5cqw 0 1cqw;overflow:hidden;width:100%}
 #lyrics{position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(transparent,#000 13%,#000 85%,transparent)}
-#lyrics button{display:block;position:absolute;left:6.5%;right:6.5%;text-align:left;top:45%;transform:translateY(calc(-50% + var(--shift)));transition:transform .64s cubic-bezier(.2,.85,.24,1),opacity .5s,filter .5s;opacity:.46;filter:blur(.32cqw);line-height:1.23;font-size:8.05cqw;font-weight:720;letter-spacing:-.25cqw;justify-items:start;text-wrap:balance}
+#lyrics button{display:block;position:absolute;left:6.5%;right:6.5%;text-align:left;top:45%;transform:translateY(calc(-50% + var(--line) * var(--step,34.5cqw)));transition:transform .64s cubic-bezier(.2,.85,.24,1),opacity .5s,filter .5s;opacity:.46;filter:blur(.32cqw);line-height:1.23;font-size:8.05cqw;font-weight:720;letter-spacing:-.25cqw;justify-items:start;text-wrap:balance}
 #lyrics button.active,#lyrics button:hover,#lyrics button:focus-visible{opacity:1;filter:none}
 #lyrics button.active{text-shadow:0 0 5cqw #fff3}
 #lyrics small{display:block;width:100%;text-align:left;font-size:4.4cqw;font-weight:550;letter-spacing:0;margin-top:2cqw;opacity:.9}

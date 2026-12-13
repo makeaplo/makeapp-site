@@ -19,8 +19,12 @@
   <link rel="icon" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="preload" as="image" href="./assets/first-light.webp">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./player.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./motion.css">
+  <script src="./levels.js" defer></script>
+  <script src="./soundscape.js" defer></script>
+  <script src="./motion.js" defer></script>
+  <script src="./player.js?v=2" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -33,6 +37,8 @@
     <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 13 12h3m-3 3 3-3-3-3M3 18h2c1.7 0 3-1.5 4.3-3.4m5.3-6.1C15.8 6.8 17 6 18.5 6H21m-3-3 3 3-3 3"/></symbol>
     <symbol id="icon-repeat" viewBox="0 0 24 24"><path d="M17 2.5 20.5 6 17 9.5M20 6H8a5 5 0 0 0-5 5v2m4 8.5L3.5 18 7 14.5M4 18h12a5 5 0 0 0 5-5v-2"/></symbol>
     <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21S2 15.1 2 8.5A5.5 5.5 0 0 1 12 5.4 5.5 5.5 0 0 1 22 8.5C22 15.1 12 21 12 21Z"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
     <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></symbol>
     <symbol id="icon-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
     <symbol id="icon-music" viewBox="0 0 24 24"><path d="M5 8v8M9.5 3v18M14 5v14M18.5 9v6"/></symbol>
@@ -44,6 +50,7 @@
         <img src="./assets/city-rain.webp" alt="" fetchpriority="low">
         <img src="./assets/slow-orbit.webp" alt="" fetchpriority="low">
         <div class="stars"></div>
+        <canvas id="atmosphere"></canvas>
       </div>
       <header class="header wrap">
         <a class="brand" href="#overview"><img src="./assets/icon.png" alt="" width="38" height="38">NaviLyrics</a>
@@ -71,6 +78,7 @@
         <div class="showcase" id="demo" role="region" aria-label="NaviLyrics 网页播放器演示">
           <div class="phone">
             <div class="shell">
+              <i class="reflection" aria-hidden="true"></i>
               <div class="screen">
                 <div class="status" aria-hidden="true">
                   <strong>9:41</strong><i></i>
@@ -110,7 +118,10 @@
               </div>
             </div>
           </div>
-          <p class="hint" role="status">点歌词跳转 · 点封面放大</p>
+          <div class="under-phone">
+            <p class="hint" role="status">点歌词跳转 · 左右滑动切歌</p>
+            <button id="expand" aria-haspopup="dialog" aria-keyshortcuts="f" title="沉浸歌词 (F)"><svg><use href="#icon-expand"/></svg>沉浸歌词</button>
+          </div>
           <audio id="audio" preload="metadata" src="./assets/first-light.mp3"></audio>
         </div>
         <div class="scenes" role="group" aria-label="切换试听曲目和场景">
@@ -123,6 +134,31 @@
         </div>
         <a href="#features" class="explore" aria-label="向下浏览功能亮点"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
       </div>
+      <dialog id="theater" aria-label="沉浸歌词">
+        <div class="theater-bar">
+          <div class="brand"><img src="./assets/icon.png" alt="" width="36" height="36">NaviLyrics</div>
+          <button id="exit" aria-label="退出沉浸歌词" title="退出 (Esc)" autofocus><svg><use href="#icon-close"/></svg></button>
+        </div>
+        <div class="listening">
+          <div class="record">
+            <button class="jacket" aria-label="播放或暂停">
+              <span class="vinyl" aria-hidden="true"><img class="sleeve" src="./assets/first-light-cover.webp" alt=""></span>
+              <img class="sleeve" src="./assets/first-light-cover.webp" alt="">
+            </button>
+            <div class="credits">
+              <div><h2 id="full-title" aria-live="polite">First Light</h2><p>NaviLyrics Studio</p></div>
+            </div>
+          </div>
+          <div class="verse"></div>
+        </div>
+        <div class="console">
+          <div class="waveform">
+            <canvas aria-hidden="true"></canvas>
+            <span class="cursor" aria-hidden="true"></span>
+          </div>
+          <div class="track-strip" role="group" aria-label="选择演示曲目"></div>
+        </div>
+      </dialog>
     </section>
     <section id="features" class="wrap section" aria-labelledby="feature-title">
       <div class="words">
@@ -181,6 +217,7 @@
   <aside id="mini" aria-label="迷你播放器" hidden>
     <a href="#demo" aria-label="返回演示播放器"><img class="sleeve" src="./assets/first-light-cover.webp" alt=""><b id="mini-title">First Light</b></a>
     <button class="toggle" id="mini-play" aria-label="暂停演示"><svg><use href="#icon-pause"/></svg></button>
+    <button id="mini-expand" aria-haspopup="dialog" aria-label="沉浸歌词"><svg><use href="#icon-expand"/></svg></button>
     <button id="mini-next" aria-label="下一首"><svg><use href="#icon-next"/></svg></button>
   </aside>
   <footer class="wrap">

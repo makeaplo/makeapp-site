@@ -11,10 +11,11 @@
   const listButton = one('#playlist');
   const heart = one('#favorite');
   const mini = one('#mini');
+  const theater = one('#theater');
   let demoAbove = false;
   new IntersectionObserver(([entry]) => {
     demoAbove = entry.boundingClientRect.bottom < 1;
-    mini.hidden = !demoAbove || audio.paused;
+    updatePlayback();
   }).observe(one('#demo'));
   const thumbs = all('.thumbs button');
   const hint = one('.hint');
@@ -101,7 +102,7 @@
   // clock so buffering, seeking and tab suspension can't desynchronise them.
   function render(seconds = audio.currentTime) {
     const {length, lyrics} = tracks[index];
-    const pos = Math.min(1, seconds / length);
+    const pos = Math.min(1, Math.max(0, seconds / length));
     seek.value = seconds;
     seek.style.setProperty('--progress', pos * 100 + '%');
     one('#elapsed').textContent = clock(seconds);
@@ -111,18 +112,25 @@
     if (active !== line) {
       active = line;
       [...lyricBox.children].forEach((button, i) => {
-        button.style.setProperty('--shift', (i - line) * 34.5 + 'cqw');
+        button.style.setProperty('--line', i - line);
+        button.style.transitionDelay = Math.min(3,Math.abs(i-line)) * 32 + 'ms';
         button.classList.toggle('active', i === line);
-        button.inert = Math.abs(i - line) > 1;
+        // Keep a second visible neighbour clickable on tall displays,
+        // without tabbing into lyrics beyond the masked viewport.
+        button.inert = Math.abs(i - line) > 2;
+        button.tabIndex = Math.abs(i - line) > 1 ? -1 : 0;
         for (const word of button.querySelectorAll('span')) {
           word.classList.toggle('lit', i === line && !reduced.matches);
+          word.classList.remove('sounding');
         }
       });
     }
+    listening.paint(pos, seconds);
     if (reduced.matches) return;
     const words = lyricBox.children[line].querySelectorAll('span');
     const progress = Math.min(1, (phrase - line) * 1.15) * words.length;
     words.forEach((word, i) => {
+      word.classList.toggle('sounding', !audio.paused && progress>=i && progress<i+1);
       word.style.setProperty('--fill', Math.max(-10, Math.min(100, (progress - i) * 100)) + '%');
     });
   }
@@ -141,7 +149,7 @@
     one('#listen span').textContent = label;
     one('#play').setAttribute('aria-label', label);
     cancelAnimationFrame(frame);
-    if (playing && !document.hidden && !reduced.matches) {
+    if (playing && !document.hidden && !reduced.matches && (!demoAbove || theater.open)) {
       let last = -100;
       const animate = now => {
         if (now - last > 33) {
@@ -185,6 +193,7 @@
     }
   }
   function select(i, resume = !audio.paused) {
+    const previous = index;
     if (index !== i || initial) {
       initial = false;
       audio.src = './assets/' + tracks[i].file + '.mp3';
@@ -194,7 +203,7 @@
     hero.dataset.song = i;
     hint.textContent = help;
     seek.max = track.length;
-    for (const title of all('#track,#cover-title,#scene-title,#mini-title')) title.textContent = track.name;
+    for (const title of all('#track,#cover-title,#scene-title,#mini-title,#full-title')) title.textContent = track.name;
     all('.sleeve').forEach(img => img.src = thumbs[i].firstElementChild.src);
     thumbs.forEach((button, j) => {
       setPressed(button, i === j);
@@ -203,6 +212,7 @@
     setPressed(heart, track.liked);
     buildLyrics();
     view('lyrics');
+    listening.change(previous,index,track.file);
     render();
     if (resume) play();
   }
@@ -230,12 +240,14 @@
   heart.onclick = () => {
     tracks[index].liked = !tracks[index].liked;
     setPressed(heart, tracks[index].liked);
+    listening.favorite(tracks[index].liked);
   };
   one('#art').onclick = () => view(cover.hidden ? 'cover' : 'lyrics');
   cover.onclick = () => { view('lyrics'); one('#art').focus({preventScroll:true}); };
   listButton.onclick = () => view(queue.hidden ? 'queue' : 'lyrics');
   seek.oninput = () => seekTo(Number(seek.value));
-  audio.onplay = audio.onpause = updatePlayback;
+  audio.onplay = () => { updatePlayback(); listening.playback(); };
+  audio.onpause = () => { updatePlayback(); render(); };
   audio.ontimeupdate = () => { if (!initial && (audio.paused || reduced.matches)) render(); };
   audio.onended = () => {
     if (index < tracks.length - 1 || pressed(one('#shuffle'))) skip(1, true);
@@ -244,6 +256,9 @@
   audio.onerror = fail;
   document.addEventListener('visibilitychange', updatePlayback);
   reduced.addEventListener('change', () => { active = -1; render(); updatePlayback(); });
+  const listening = setupListening({
+    hero, audio, lyricBox, heart, thumbs, reduced, view, select, skip, render, updatePlayback
+  });
   // Start paused on a bilingual line, with neighbouring lines available to try.
   buildLyrics();
   trackButtons.forEach((button, i) => setPressed(button, !i));
@@ -276,6 +291,7 @@
       event.preventDefault();
       features.forEach((detail, j) => { detail.open = i === j; });
       shots.forEach((image, j) => { image.hidden = i !== j; });
+      listening.feature(i,Number(one('.gallery').dataset.view));
       one('.gallery').dataset.view = i;
     });
   });
