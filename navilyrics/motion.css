@@ -80,7 +80,8 @@
     transition:opacity .6s;
   }
   .gallery[data-view="1"] { --wash:#27a2ff66 }
-  .gallery[data-view="2"] { --wash:#ff8abc75 }
+  .gallery[data-view="2"] { --wash:#ffbf8670 }
+  .gallery[data-view="3"] { --wash:#f48d7260 }
   .gallery::before { transition:scale .9s }
   .gallery:hover::before { scale:1.08 }
   .device-shot { transition:rotate .75s cubic-bezier(.2,.9,.3,1) }
@@ -169,6 +170,15 @@ html:has(#theater[open]) { overflow:hidden; overscroll-behavior:none }
 .vinyl img,.vinyl::after { animation:spin 8s linear infinite paused }
 .playing .vinyl img,.playing .vinyl::after { animation-play-state:running }
 .playing .vinyl { translate:8% 0 }
+/* Same sleeve proportions as the app, independent of the wide theater. */
+.sleeve-pair .vinyl {
+  width:92%; top:4%; left:17%; box-shadow:0 2cqw 7cqw #05031077;
+}
+.sleeve-pair .vinyl::before {
+  background:radial-gradient(circle,#151017 2%,#a43018 2.4%,#dc582b 16%,#ffbd8b88 16.4%,transparent 17%),
+    conic-gradient(from 40deg,transparent,#fff3 60deg,transparent 85deg,#0006 170deg,#fff2 240deg,transparent 265deg);
+}
+.playing .sleeve-pair .vinyl { translate:31.52% 0 }
 @keyframes spin { to { transform:rotate(360deg) } }
 @media(hover:hover) {
   .jacket:hover .vinyl { translate:12% 0 }

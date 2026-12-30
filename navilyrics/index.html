@@ -11,20 +11,21 @@
   <meta property="og:title" content="NaviLyrics · 让私藏的歌，逐字亮起来。">
   <meta property="og:description" content="为 Navidrome 打造的原生 iOS 播放器。试听三段音乐，体验同步歌词与封面聚焦。">
   <meta property="og:url" content="https://www.makeapp.top/navilyrics/">
-  <meta property="og:image" content="https://www.makeapp.top/navilyrics/assets/share.jpg">
+  <meta property="og:image" content="https://www.makeapp.top/navilyrics/assets/share.jpg?v=36">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="暮色海岸背景下的 NaviLyrics 逐字歌词演示">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./assets/icon.png">
-  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="icon" href="./assets/icon.png?v=36">
+  <link rel="icon" media="(prefers-color-scheme: dark)" href="./assets/icon-dark.png?v=36">
+  <link rel="apple-touch-icon" href="./assets/icon.png?v=36">
   <link rel="preload" as="image" href="./assets/first-light.webp">
-  <link rel="stylesheet" href="./style.css?v=2">
-  <link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./style.css?v=36">
+  <link rel="stylesheet" href="./motion.css?v=36">
   <script src="./levels.js" defer></script>
   <script src="./soundscape.js" defer></script>
-  <script src="./motion.js" defer></script>
-  <script src="./player.js?v=2" defer></script>
+  <script src="./motion.js?v=36" defer></script>
+  <script src="./player.js?v=36" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -53,7 +54,7 @@
         <canvas id="atmosphere"></canvas>
       </div>
       <header class="header wrap">
-        <a class="brand" href="#overview"><img src="./assets/icon.png" alt="" width="38" height="38">NaviLyrics</a>
+        <a class="brand" href="#overview"><img src="./assets/icon.png?v=36" alt="" width="38" height="38">NaviLyrics</a>
         <nav id="nav" aria-label="页面导航">
           <a href="#overview" aria-current="location">概览</a>
           <a href="#features">功能亮点</a>
@@ -90,7 +91,7 @@
                 </div>
                 <div class="grab"></div>
                 <div class="now">
-                  <button id="art" aria-label="放大封面" title="放大封面"><img class="sleeve" src="./assets/first-light-cover.webp" alt=""></button>
+                  <button id="art" aria-controls="cover" aria-expanded="false" aria-label="展开黑胶封面" title="展开黑胶封面"><img class="sleeve" src="./assets/first-light-cover.webp" alt=""></button>
                   <div class="meta" aria-live="polite"><strong id="track">First Light</strong><span>NaviLyrics Studio</span></div>
                   <button id="favorite" aria-pressed="true" aria-label="喜欢这首演示曲"><svg><use href="#icon-heart"/></svg></button>
                   <button id="playlist" aria-expanded="false" aria-controls="queue" aria-label="演示曲目列表"><svg><use href="#icon-list"/></svg></button>
@@ -98,8 +99,15 @@
                 <div class="display">
                   <div id="lyrics" aria-label="点按歌词跳转到对应位置"></div>
                   <button id="cover" hidden aria-label="返回歌词">
-                    <img class="sleeve" src="./assets/first-light-cover.webp" alt="">
-                    <b id="cover-title">First Light</b><span id="countdown"></span>
+                    <span class="sleeve-pair" aria-hidden="true">
+                      <span class="vinyl"></span>
+                      <img class="sleeve" src="./assets/first-light-cover.webp" alt="">
+                    </span>
+                    <span class="cover-verse">
+                      <b id="cover-line"></b>
+                      <span id="cover-translation"></span>
+                    </span>
+                    <span id="countdown"></span>
                   </button>
                   <div id="queue" hidden><h2>试听曲目</h2><p>原创器乐 · 双语歌词演示</p></div>
                 </div>
@@ -119,7 +127,7 @@
             </div>
           </div>
           <div class="under-phone">
-            <p class="hint" role="status">点歌词跳转 · 左右滑动切歌</p>
+            <p class="hint" role="status">点封面看黑胶 · 点歌词跳转</p>
             <button id="expand" aria-haspopup="dialog" aria-keyshortcuts="f" title="沉浸歌词 (F)"><svg><use href="#icon-expand"/></svg>沉浸歌词</button>
           </div>
           <audio id="audio" preload="metadata" src="./assets/first-light.mp3"></audio>
@@ -136,7 +144,7 @@
       </div>
       <dialog id="theater" aria-label="沉浸歌词">
         <div class="theater-bar">
-          <div class="brand"><img src="./assets/icon.png" alt="" width="36" height="36">NaviLyrics</div>
+          <div class="brand"><img src="./assets/icon.png?v=36" alt="" width="36" height="36">NaviLyrics</div>
           <button id="exit" aria-label="退出沉浸歌词" title="退出 (Esc)" autofocus><svg><use href="#icon-close"/></svg></button>
         </div>
         <div class="listening">
@@ -166,26 +174,35 @@
         <h2 id="feature-title">从第一句，<br>听到下一首。</h2>
         <div class="features">
           <details name="feature" open>
-            <summary><span>01</span>逐字同步歌词</summary>
-            <p>点到哪一句，就从哪一句开始听。支持 Enhanced LRC 和 YRC 逐字时间，还能对照译文和罗马音，自己调节字号、行距和时间偏移。</p>
+            <summary><span>01</span><b>逐字同步歌词</b></summary>
+            <p>点哪一句，就从那一句开始听。译文和罗马音可以对照看。开启「锁屏与车载显示当前歌词」后，有同步歌词时，锁屏上也能看到正在唱的这一句。</p>
           </details>
           <details name="feature">
-            <summary><span>02</span>封面聚焦</summary>
-            <p>轻点小封面，放大欣赏专辑细节。背景跟着封面取色，有歌词时，停留 15 秒不操作就会自动回到歌词页。</p>
+            <summary><span>02</span><b>封面聚焦</b></summary>
+            <p>轻点歌词页的小封面，黑胶唱片随音乐转动，当前这一句仍在封面下方。15 秒后自动回到歌词，也可以把封面设为默认视图。</p>
           </details>
           <details name="feature">
-            <summary><span>03</span>心动模式</summary>
-            <p>从一首喜欢的歌出发，结合收藏、听完和跳过的记录，在你的曲库里接着选歌。配置 AudioMuse 声学特征包后，还能按声音相似度挑选。</p>
+            <summary><span>03</span><b>心动模式</b></summary>
+            <p>从首页点开心动模式，让收藏和听歌记录决定下一首。想听点不同的？在队列里切到「深夜舒缓」或「多点新面孔」。配置 AudioMuse 后，还能按声音相似度选歌。</p>
+          </details>
+          <details name="feature">
+            <summary><span>04</span><b>AI 专辑导赏</b></summary>
+            <p>打开专辑，在曲目上方先读一小段导赏，点「更多」展开全文。导赏可单独开启，需要配置 DeepSeek。</p>
           </details>
         </div>
       </div>
       <figure class="gallery" data-view="0">
         <div class="device-shot">
-          <img src="./assets/lyrics.png" loading="lazy" width="379" height="820" alt="App 逐字高亮与中文翻译">
-          <img src="./assets/cover.png" loading="lazy" width="379" height="820" alt="App 封面模式和自动返回倒计时" hidden>
-          <img src="./assets/home.png" loading="lazy" width="379" height="820" alt="App 首页的心动模式、听歌回顾和推荐" hidden>
+          <img src="./assets/lyrics.png?v=36" loading="lazy" width="402" height="874" alt="App 逐字高亮与中文翻译">
+          <img src="./assets/cover.png?v=36" loading="lazy" width="402" height="874" alt="App 封面聚焦中的黑胶唱片、赏析与双语歌词" hidden>
+          <img src="./assets/home.png?v=36" loading="lazy" width="402" height="874" alt="App 浅色首页的心动模式、为你推荐与最常循环" hidden>
+          <img src="./assets/album.png?v=36" loading="lazy" width="402" height="874" alt="App 专辑页的导赏摘要与当前曲目定位" hidden>
         </div>
-        <figcaption>App 模拟器截图 · 演示曲库</figcaption>
+        <figcaption>
+          <button class="shot-prev" aria-label="上一张截图"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <span><b id="shot-title" aria-live="polite">逐字同步歌词</b>iOS 模拟器 · 示例数据</span>
+          <button class="shot-next" aria-label="下一张截图"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </figcaption>
       </figure>
     </section>
     <section id="install" class="install" aria-labelledby="install-title">
@@ -207,9 +224,10 @@
       <h2 id="faq-title">常见问题</h2>
       <div>
         <details><summary>需要自己准备音乐吗？</summary><p>需要。NaviLyrics 是面向个人曲库的原生播放器，主要适配 Navidrome，使用 OpenSubsonic 接口。这里的三段器乐和双语示例仅用于演示网页交互，无需登录。</p></details>
-        <details><summary>能从 App Store 直接下载吗？</summary><p>目前是自用开发版，这里提供 GitHub 源码和安装说明。安装到自己的设备需要一台 Mac、Xcode 和 Apple 账号。</p></details>
+        <details><summary>能从 App Store 直接下载吗？</summary><p>暂未上架 App Store。可以在 Mac 上用 Xcode 和 Apple 账号自签安装，也可以按安装指南构建 IPA，通过 LiveContainer 运行。</p></details>
         <details><summary>可以播放无损音乐或离线听歌吗？</summary><p>支持串流服务器返回的 FLAC、MP3 等格式。能否无损播放取决于源文件和服务器转码设置。目前主要用于在线串流，播放时请保持与服务器的连接。</p></details>
-        <details><summary>每首歌都有逐字歌词吗？</summary><p>实际效果取决于歌词文件。带逐字时间的歌词按原有时间高亮，普通逐行歌词可以模拟逐字效果。曲库里没有歌词时，也可以从 LRCLIB 查找匹配版本。</p></details>
+        <details><summary>每首歌都有逐字歌词吗？</summary><p>实际效果取决于歌词文件。Enhanced LRC 和 YRC 可以按逐字时间高亮，普通逐行歌词可以模拟逐字效果。曲库里没有歌词时，也可以从 LRCLIB 查找匹配版本。</p></details>
+        <details><summary>能找回以前在 Apple Music 常听的歌吗？</summary><p>可以。在自建的 NAS 数据看板导入 Apple Music 播放历史，再到 App 设置里开启「旧歌重逢」。匹配到曲库里的旧歌后，向左滑动首页「为你推荐」就能看到。导入记录不会计入本周回顾。</p></details>
         <details><summary>听歌和心动模式需要配置 AI 吗？</summary><p>基础播放、同步歌词和本机推荐都可以独立使用。DeepSeek 翻译和赏析等功能需要另外配置，调用第三方服务可能产生费用。</p></details>
       </div>
     </section>
@@ -221,7 +239,7 @@
     <button id="mini-next" aria-label="下一首"><svg><use href="#icon-next"/></svg></button>
   </aside>
   <footer class="wrap">
-    <a class="brand" href="#overview"><img src="./assets/icon.png" alt="" width="30" height="30">NaviLyrics</a>
+    <a class="brand" href="#overview"><img src="./assets/icon.png?v=36" alt="" width="30" height="30">NaviLyrics</a>
     <a href="../">返回 makeapp</a>
     <a href="https://github.com/makeaplo/NaviLyrics/issues" target="_blank" rel="noopener noreferrer">反馈问题 <svg><use href="#icon-arrow"/></svg></a>
     <a href="#overview" aria-label="返回顶部"><svg><use href="#icon-down"/></svg></a>

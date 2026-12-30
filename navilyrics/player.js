@@ -111,6 +111,8 @@
     const line = Math.min(lyrics.length - 1, Math.floor(phrase + 0.0001));
     if (active !== line) {
       active = line;
+      one('#cover-line').textContent = lyrics[line][0];
+      one('#cover-translation').textContent = lyrics[line][1];
       [...lyricBox.children].forEach((button, i) => {
         button.style.setProperty('--line', i - line);
         button.style.transitionDelay = Math.min(3,Math.abs(i-line)) * 32 + 'ms';
@@ -165,8 +167,13 @@
     hint.textContent = '音频加载失败，请重试或切换曲目';
     updatePlayback();
   }
+  function updateHint() {
+    if (!cover.hidden) hint.textContent = '点唱片返回歌词 · 滑动切歌';
+    else if (!queue.hidden) hint.textContent = '选择一首试听曲目';
+    else hint.textContent = help;
+  }
   async function play() {
-    hint.textContent = help;
+    updateHint();
     if (audio.error) audio.load();
     try { await audio.play(); }
     catch (error) { if (error.name !== 'AbortError') fail(); }
@@ -177,7 +184,11 @@
     queue.hidden = mode !== 'queue';
     lyricBox.hidden = mode !== 'lyrics';
     listButton.setAttribute('aria-expanded', !queue.hidden);
-    one('#art').setAttribute('aria-label', cover.hidden ? '放大封面' : '返回歌词');
+    const art = one('#art');
+    art.title = cover.hidden ? '展开黑胶封面' : '返回歌词';
+    art.setAttribute('aria-label', art.title);
+    art.setAttribute('aria-expanded', !cover.hidden);
+    if (!audio.error) updateHint();
     if (!cover.hidden) {
       const end = Date.now() + 15000;
       const tick = () => {
@@ -203,7 +214,7 @@
     hero.dataset.song = i;
     hint.textContent = help;
     seek.max = track.length;
-    for (const title of all('#track,#cover-title,#scene-title,#mini-title,#full-title')) title.textContent = track.name;
+    for (const title of all('#track,#scene-title,#mini-title,#full-title')) title.textContent = track.name;
     all('.sleeve').forEach(img => img.src = thumbs[i].firstElementChild.src);
     thumbs.forEach((button, j) => {
       setPressed(button, i === j);
@@ -293,6 +304,7 @@
       shots.forEach((image, j) => { image.hidden = i !== j; });
       listening.feature(i,Number(one('.gallery').dataset.view));
       one('.gallery').dataset.view = i;
+      one('#shot-title').textContent = event.currentTarget.querySelector('b').textContent;
     });
   });
   const stars = one('.stars');

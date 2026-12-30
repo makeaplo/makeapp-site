@@ -65,7 +65,7 @@ function setupListening({hero, audio, lyricBox, heart, thumbs, reduced, view, se
       {transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+zoom+') rotate(6deg)',opacity:.5},
       {transformOrigin:'0 0',transform:'none',opacity:1}
     ],730);
-    tween(one('.vinyl'),[{left:'2%'},{left:'33%'}],950,250);
+    tween(jacket.querySelector('.vinyl'),[{left:'2%'},{left:'33%'}],950,250);
     tween(theater,[{opacity:0},{opacity:1}],370);
     arrive(one('.credits'),0,15,220);
     arrive(one('.verse'),48,0,120);
@@ -129,7 +129,7 @@ function setupListening({hero, audio, lyricBox, heart, thumbs, reduced, view, se
     ],600);
     if (theater.open) {
       arrive(one('.credits'),direction*15,0);
-      tween(one('.vinyl'),[{left:'2%'},{left:'33%'}],750,125);
+      tween(jacket.querySelector('.vinyl'),[{left:'2%'},{left:'33%'}],750,125);
     } else {
       arrive(one('.meta'),direction*14,0);
       tween(one('.reflection'),[
@@ -191,10 +191,15 @@ function setupListening({hero, audio, lyricBox, heart, thumbs, reduced, view, se
   }
   onSwipe(lyricBox,step=>skip(step));
   onSwipe(jacket,step=>skip(step));
-  onSwipe(one('.device-shot'),step=>{
+  onSwipe(one('#cover'),step=>skip(step));
+  const features = all('.features summary');
+  function stepFeature(step) {
     const i = Number(one('.gallery').dataset.view);
-    all('.features summary')[(i+step+3)%3].click();
-  });
+    features[(i+step+features.length)%features.length].click();
+  }
+  onSwipe(one('.device-shot'),stepFeature);
+  one('.shot-prev').onclick = () => stepFeature(-1);
+  one('.shot-next').onclick = () => stepFeature(1);
 
   function favorite(liked) {
     tween(heart.querySelector('svg'),[
