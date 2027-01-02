@@ -296,12 +296,12 @@
   });
 
   const features = all('.features details');
-  const shots = all('.device-shot img');
+  const shots = all('.device-shot picture');
   features.forEach((item, i) => {
     item.querySelector('summary').addEventListener('click', event => {
       event.preventDefault();
       features.forEach((detail, j) => { detail.open = i === j; });
-      shots.forEach((image, j) => { image.hidden = i !== j; });
+      shots.forEach((pic, j) => { pic.hidden = i !== j; });
       listening.feature(i,Number(one('.gallery').dataset.view));
       one('.gallery').dataset.view = i;
       one('#shot-title').textContent = event.currentTarget.querySelector('b').textContent;

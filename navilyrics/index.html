@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#0a0d1b">
   <link rel="canonical" href="https://www.makeapp.top/navilyrics/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="NaviLyrics · 让私藏的歌，逐字亮起来。">
   <meta property="og:description" content="为 Navidrome 打造的原生 iOS 播放器。试听三段音乐，体验同步歌词与封面聚焦。">
   <meta property="og:url" content="https://www.makeapp.top/navilyrics/">
@@ -16,16 +17,22 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="暮色海岸背景下的 NaviLyrics 逐字歌词演示">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NaviLyrics · 让私藏的歌，逐字亮起来。">
+  <meta name="twitter:description" content="为 Navidrome 打造的原生 iOS 播放器。试听三段音乐，体验同步歌词与封面聚焦。">
+  <meta name="twitter:image" content="https://www.makeapp.top/navilyrics/assets/share.jpg?v=36">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"NaviLyrics","operatingSystem":"iOS 18+, iPadOS 18+","applicationCategory":"MusicApplication","url":"https://www.makeapp.top/navilyrics/","description":"为 Navidrome 打造的原生 iPhone 与 iPad 音乐播放器，支持原格式串流、逐字同步歌词、封面聚焦与心动推荐。","author":{"@type":"Person","name":"makeapp","url":"https://www.makeapp.top/"}}
+  </script>
   <link rel="icon" href="./assets/icon.png?v=36">
   <link rel="icon" media="(prefers-color-scheme: dark)" href="./assets/icon-dark.png?v=36">
   <link rel="apple-touch-icon" href="./assets/icon.png?v=36">
   <link rel="preload" as="image" href="./assets/first-light.webp">
-  <link rel="stylesheet" href="./style.css?v=36">
+  <link rel="stylesheet" href="./style.css?v=37">
   <link rel="stylesheet" href="./motion.css?v=36">
   <script src="./levels.js" defer></script>
   <script src="./soundscape.js" defer></script>
   <script src="./motion.js?v=36" defer></script>
-  <script src="./player.js?v=36" defer></script>
+  <script src="./player.js?v=37" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -193,10 +200,10 @@
       </div>
       <figure class="gallery" data-view="0">
         <div class="device-shot">
-          <img src="./assets/lyrics.png?v=36" loading="lazy" width="402" height="874" alt="App 逐字高亮与中文翻译">
-          <img src="./assets/cover.png?v=36" loading="lazy" width="402" height="874" alt="App 封面聚焦中的黑胶唱片、赏析与双语歌词" hidden>
-          <img src="./assets/home.png?v=36" loading="lazy" width="402" height="874" alt="App 浅色首页的心动模式、为你推荐与最常循环" hidden>
-          <img src="./assets/album.png?v=36" loading="lazy" width="402" height="874" alt="App 专辑页的导赏摘要与当前曲目定位" hidden>
+          <picture><source srcset="./assets/lyrics.webp?v=37" type="image/webp"><img src="./assets/lyrics.png?v=36" loading="lazy" width="402" height="874" alt="App 逐字高亮与中文翻译"></picture>
+          <picture hidden><source srcset="./assets/cover.webp?v=37" type="image/webp"><img src="./assets/cover.png?v=36" loading="lazy" width="402" height="874" alt="App 封面聚焦中的黑胶唱片、赏析与双语歌词"></picture>
+          <picture hidden><source srcset="./assets/home.webp?v=37" type="image/webp"><img src="./assets/home.png?v=36" loading="lazy" width="402" height="874" alt="App 浅色首页的心动模式、为你推荐与最常循环"></picture>
+          <picture hidden><source srcset="./assets/album.webp?v=37" type="image/webp"><img src="./assets/album.png?v=36" loading="lazy" width="402" height="874" alt="App 专辑页的导赏摘要与当前曲目定位"></picture>
         </div>
         <figcaption>
           <button class="shot-prev" aria-label="上一张截图"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>

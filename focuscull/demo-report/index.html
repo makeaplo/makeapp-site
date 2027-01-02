@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FocusCull v1.5 导出的离线网页交付报告在线演示：展示四版本同屏对比矩阵、最佳标记、星标与图上锚点。">
+    <link rel="canonical" href="https://www.makeapp.top/focuscull/demo-report/">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <title>验收报告 - FocusCull v1.5 离线报告演示</title>
     <style>
@@ -108,8 +110,9 @@
         .not-applicable-cell { background: #f5f7fa; color: #9aa7b4; }
         .not-applicable-label { padding: 20px 8px; font-size: 12px; }
         .img-container { position: relative; display: inline-block; width: 100%; }
-        .img-stage { position: relative; width: 100%; }
-        .img-container img { width: 100%; height: auto; border-radius: 4px; display: block; }
+        .img-stage { position: relative; width: 100%; aspect-ratio: 960 / 644; background: #edf2f7; border-radius: 4px; overflow: hidden; }
+        .img-stage picture { display: block; width: 100%; height: 100%; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; display: block; }
         .annotation-layer { position: absolute; inset: 0; pointer-events: none; }
         .annotation-dot {
             position: absolute;
@@ -161,6 +164,7 @@
         .lightbox { position: fixed; inset: 0; background: rgba(10, 15, 20, 0.94); display: none; z-index: 5000; }
         .lightbox.show { display: block; }
         .lightbox-content { position: absolute; inset: 28px; display: flex; align-items: center; justify-content: center; }
+        .lightbox-content picture { display: contents; }
         .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
         .lightbox-close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border: none; border-radius: 999px; background: rgba(255,255,255,0.12); color: #fff; font-size: 24px; cursor: pointer; }
         .lightbox-info { position: absolute; left: 20px; bottom: 16px; color: #d7e8f8; font-size: 13px; opacity: 0.95; max-width: min(760px, 70%); line-height: 1.5; white-space: pre-wrap; }
@@ -317,7 +321,10 @@
         <button class="lightbox-nav up" aria-label="查看上一组图片" title="上一组图片" onclick="moveLightbox(-1, 0, event)">↑</button>
         <button class="lightbox-nav down" aria-label="查看下一组图片" title="下一组图片" onclick="moveLightbox(1, 0, event)">↓</button>
         <div class="lightbox-content">
-            <img id="lightboxImage" src="" alt="当前查看的图片">
+            <picture>
+                <source id="lightboxImageWebp" srcset="" type="image/webp">
+                <img id="lightboxImage" src="" alt="当前查看的图片">
+            </picture>
         </div>
         <div id="lightboxAnnotationLayer" class="lightbox-annotation-layer"></div>
         <div id="lightboxAnnotationPanel" class="lightbox-annotation-panel"></div>
@@ -611,17 +618,28 @@
                         const div = document.createElement('div'); div.className = "img-container";
                         if (isFilterHit(mode, item, fd)) div.classList.add("filter-hit");
                         const stage = document.createElement('div'); stage.className = "img-stage";
+                        const pic = document.createElement('picture');
+                        const srcWebp = document.createElement('source');
+                        srcWebp.type = "image/webp";
+                        srcWebp.srcset = path.replace(/\.jpg$/i, ".webp");
                         const img = document.createElement('img');
                         img.src = path;
+                        img.width = 960;
+                        img.height = 644;
+                        img.loading = rowIndex < 2 ? "eager" : "lazy";
+                        img.decoding = "async";
+                        img.alt = `${fd} · ${reportFileName(item, fd, path)}`;
                         img.style.cursor = "zoom-in";
                         img.onclick = () => openLightbox(rowIndex, colIndex);
+                        pic.appendChild(srcWebp);
+                        pic.appendChild(img);
                         const divName = document.createElement('div'); divName.className = "file-name"; divName.innerText = reportFileName(item, fd, path);
                         const annotationLayer = document.createElement('div');
                         annotationLayer.className = "annotation-layer";
                         const annotationPanel = document.createElement('div');
                         annotationPanel.className = "annotation-panel";
                         renderInlineAnnotations(annotationLayer, annotationPanel, itemAnnotations[fd] || []);
-                        stage.appendChild(img);
+                        stage.appendChild(pic);
                         stage.appendChild(annotationLayer);
                         stage.appendChild(annotationPanel);
                         div.appendChild(stage);
@@ -1666,6 +1684,8 @@
             const fd = visibleFolders[lightboxCol];
             const path = item.files ? item.files[fd] : "";
             if (!path) return;
+            const imgWebp = document.getElementById("lightboxImageWebp");
+            if (imgWebp) imgWebp.srcset = path.replace(/\.jpg$/i, ".webp");
             const img = document.getElementById("lightboxImage");
             img.src = path;
             img.alt = `${fd}：${reportFileName(item, fd, path)}`;

@@ -10,12 +10,22 @@
   <meta property="og:description" content="纯本地运行的多版本图片对比与效果评估工具：同一批图对比多个版本与竞品，同步放大、选最佳、图上标问题、导出离线网页报告。">
   <meta property="og:url" content="https://www.makeapp.top/focuscull/">
   <meta property="og:image" content="https://www.makeapp.top/focuscull/focuscull-grid.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FocusCull · 把几版图片放在一起看清楚">
+  <meta name="twitter:description" content="纯本地运行的多版本图片对比与效果评估工具：同一批图对比多个版本与竞品，同步放大、选最佳、图上标问题、导出离线网页报告。">
+  <meta name="twitter:image" content="https://www.makeapp.top/focuscull/focuscull-grid.jpg">
   <link rel="canonical" href="https://www.makeapp.top/focuscull/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <title>FocusCull · 把几版图片放在一起看清楚</title>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"FocusCull","softwareVersion":"1.5","operatingSystem":"macOS, Windows","applicationCategory":"MultimediaApplication","url":"https://www.makeapp.top/focuscull/","description":"纯本地运行的多版本图片对比与效果评估工具：同一批图多版同屏对比、同步放大、图上留批注并导出离线网页报告。","author":{"@type":"Person","name":"makeapp","url":"https://www.makeapp.top/"}}
+  </script>
   <script>try{if(localStorage.getItem('makeapp-site-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
-  <link rel="stylesheet" href="../site.css?v=8.6">
-  <script src="../nav.js?v=8.6" defer></script>
+  <link rel="stylesheet" href="../site.css?v=8.8">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
+  <script src="../nav.js?v=8.8" defer></script>
   <script src="../effects.js?v=8.5" defer></script>
 </head>
 <body>
@@ -58,7 +68,10 @@
         </div>
 
         <div class="shot-wrap">
-          <img id="fc-shot-img" src="./focuscull-grid.jpg" alt="FocusCull v1.5 并列对比界面：四版川西雪山同屏显示，一版标为最佳，另一版在天空处留有图上批注" class="shot">
+          <picture>
+            <source id="fc-shot-webp" srcset="./focuscull-grid.webp" type="image/webp">
+            <img id="fc-shot-img" src="./focuscull-grid.jpg" alt="FocusCull v1.5 并列对比界面：四版川西雪山同屏显示，一版标为最佳，另一版在天空处留有图上批注" width="1600" height="1000" class="shot">
+          </picture>
         </div>
         <p id="fc-shot-cap" class="shot-caption">并列对比与批注：同一张图的几个版本摆在同一屏，打星设最佳，哪里有问题直接在画面上点一下写清楚。</p>
         <p class="shot-note">FocusCull v1.5 实机截图（测试样片演示）· <a class="cl-link" href="./demo-report/" target="_blank" rel="noreferrer">直接打开这份演示报告亲自翻看 ↗</a></p>
@@ -249,16 +262,23 @@
       var tabsWrap = document.querySelector('.shot-tabs-wrap');
       var note = document.querySelector('.shot-note');
       var tabs = document.querySelectorAll('.shot-tab');
+      var webpSrc = document.getElementById('fc-shot-webp');
       var img = document.getElementById('fc-shot-img');
       var cap = document.getElementById('fc-shot-cap');
       if (!tabs.length || !img || !cap) return;
+
+      function toWebp(p) { return p ? p.replace(/\.jpg$/i, '.webp') : ''; }
+      var useWebp = (function () {
+        try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; }
+        catch (e) { return false; }
+      })();
 
       // 空闲时预加载另外 3 张图，点击切换零闪烁
       window.addEventListener('load', function () {
         tabs.forEach(function (b) {
           if (b.dataset.src && b.dataset.src !== img.getAttribute('src')) {
             var pre = new Image();
-            pre.src = b.dataset.src;
+            pre.src = useWebp ? toWebp(b.dataset.src) : b.dataset.src;
           }
         });
       });
@@ -273,6 +293,7 @@
           if (img.getAttribute('src') !== btn.dataset.src) {
             img.classList.add('is-swapping');
             img.onload = function () { img.classList.remove('is-swapping'); };
+            if (webpSrc) webpSrc.srcset = toWebp(btn.dataset.src);
             img.src = btn.dataset.src;
             setTimeout(function () { img.classList.remove('is-swapping'); }, 240);
           }

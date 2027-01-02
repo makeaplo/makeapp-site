@@ -4,5 +4,6 @@
 .assetsignore
 wrangler.jsonc
 wrangler.toml
+worker.js
 CNAME
 README.md
